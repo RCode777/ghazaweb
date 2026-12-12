@@ -109,6 +109,19 @@ function formatAuthError(error: unknown): Error {
   if (code === 'auth/too-many-requests') {
     return new Error('Terlalu banyak percobaan login gagal. Coba beberapa saat lagi.');
   }
+  if (code === 'auth/network-request-failed') {
+    return new Error(
+      'Koneksi ke server Firebase Auth gagal (auth/network-request-failed). Periksa internet/DNS/VPN, matikan AdBlocker/Brave Shield untuk localhost, atau pastikan akses ke identitytoolkit.googleapis.com tidak diblokir.',
+    );
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return new Error(
+      'Domain ini belum terdaftar di Firebase Authorized Domains. Tambahkan domain (misal localhost atau domain Netlify Anda) di Firebase Console > Authentication > Settings > Authorized domains.',
+    );
+  }
+  if (code === 'auth/popup-blocked') {
+    return new Error('Popup login Google diblokir browser. Izinkan popup atau gunakan login Email & Password.');
+  }
   return error instanceof Error ? error : new Error('Gagal memproses autentikasi.');
 }
 
@@ -391,8 +404,13 @@ export const ghazaFirebase = {
   },
 
   async signInAdminWithGoogle() {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
+    let user: User;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      user = result.user;
+    } catch (err) {
+      throw formatAuthError(err);
+    }
     currentUser = user;
     currentIsAdmin = await checkIsAdminUser(user);
     if (!currentIsAdmin) {

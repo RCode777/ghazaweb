@@ -57,7 +57,7 @@
         --accent-ink: #111111;
         --accent-text: #856500;
         --nav-bg: rgba(255, 255, 255, 0.94);
-        --nav-bg-scrolled: rgba(255, 255, 255, 0.84);
+        --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
         --shadow-card:
           0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.04);
         --shadow-float: 0 10px 28px rgba(17, 17, 17, 0.14);
@@ -89,7 +89,7 @@
         --accent-ink: #111111;
         --accent-text: #f1c62a;
         --nav-bg: rgba(15, 15, 15, 0.92);
-        --nav-bg-scrolled: rgba(15, 15, 15, 0.82);
+        --nav-bg-scrolled: rgba(15, 15, 15, 0.9);
         --shadow-card:
           0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.28);
         --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.55);
@@ -175,7 +175,6 @@
 
       /* Smooth global theme transition on structural blocks */
       .site-header,
-      .section,
       .surface-card,
       .table-panel,
       .modal-panel,
@@ -185,11 +184,10 @@
       .theme-fab,
       .form-control {
         transition:
-          background-color 240ms ease,
-          color 240ms ease,
-          border-color 240ms ease,
-          box-shadow 200ms ease,
-          transform 200ms var(--ease-out);
+          background-color 200ms ease,
+          color 200ms ease,
+          border-color 200ms ease,
+          transform 180ms var(--ease-out);
       }
 
       /* ==================== TOP NAVIGATION ==================== */
@@ -206,8 +204,8 @@
 
       .site-header.scrolled {
         background-color: var(--nav-bg-scrolled);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border-bottom-color: var(--border-hairline);
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
       }
@@ -656,42 +654,44 @@
         position: absolute;
         border-radius: 999px;
         pointer-events: none;
-        filter: blur(80px);
         z-index: 1;
-        animation: heroOrbFloat 11s ease-in-out infinite alternate;
+        will-change: transform;
+        animation: heroOrbFloat 12s ease-in-out infinite alternate;
       }
 
       .hero-glow-one {
-        width: 420px;
-        height: 420px;
-        top: -90px;
-        right: 10%;
+        width: 520px;
+        height: 520px;
+        top: -130px;
+        right: 6%;
         background: radial-gradient(
           circle,
-          rgba(241, 198, 42, 0.28) 0%,
-          rgba(241, 198, 42, 0) 72%
+          rgba(241, 198, 42, 0.24) 0%,
+          rgba(241, 198, 42, 0.08) 38%,
+          rgba(241, 198, 42, 0) 70%
         );
       }
 
       .hero-glow-two {
-        width: 340px;
-        height: 340px;
-        bottom: -100px;
-        left: -60px;
-        animation-delay: -5.5s;
+        width: 440px;
+        height: 440px;
+        bottom: -140px;
+        left: -90px;
+        animation-delay: -6s;
         background: radial-gradient(
           circle,
-          rgba(241, 198, 42, 0.16) 0%,
-          rgba(241, 198, 42, 0) 72%
+          rgba(241, 198, 42, 0.14) 0%,
+          rgba(241, 198, 42, 0.05) 38%,
+          rgba(241, 198, 42, 0) 70%
         );
       }
 
       @keyframes heroOrbFloat {
         0% {
-          transform: translate3d(0, 0, 0) scale(1);
+          transform: translate3d(0, 0, 0);
         }
         100% {
-          transform: translate3d(-22px, 18px, 0) scale(1.08);
+          transform: translate3d(-20px, 16px, 0);
         }
       }
 
@@ -716,17 +716,18 @@
 
       .tactical-ring-spin {
         transform-origin: 240px 240px;
+        will-change: transform;
         animation: tacticalSpin 34s linear infinite;
       }
 
       .tactical-ring-reverse {
         transform-origin: 240px 240px;
+        will-change: transform;
         animation: tacticalSpin 24s linear infinite reverse;
       }
 
       .tactical-dash-flow {
         stroke-dasharray: 10 14;
-        animation: dashFlow 18s linear infinite;
       }
 
       .hero-float-shape {
@@ -906,22 +907,18 @@
         100% {
           opacity: 0;
           transform: translate3d(0, 0, 0);
-          clip-path: inset(0 0 0 0);
         }
         86% {
-          opacity: 0.85;
+          opacity: 0.72;
           transform: translate3d(-3px, -1px, 0);
-          clip-path: inset(12% 0 58% 0);
         }
         88% {
-          opacity: 0.85;
+          opacity: 0.72;
           transform: translate3d(3px, 1px, 0);
-          clip-path: inset(54% 0 18% 0);
         }
         90% {
-          opacity: 0.7;
+          opacity: 0.55;
           transform: translate3d(-2px, 0, 0);
-          clip-path: inset(28% 0 42% 0);
         }
         92% {
           opacity: 0;
@@ -935,17 +932,14 @@
         100% {
           opacity: 0;
           transform: translate3d(0, 0, 0);
-          clip-path: inset(0 0 0 0);
         }
         87% {
-          opacity: 0.8;
+          opacity: 0.68;
           transform: translate3d(3px, 1px, 0);
-          clip-path: inset(62% 0 10% 0);
         }
         89% {
-          opacity: 0.8;
+          opacity: 0.68;
           transform: translate3d(-3px, -1px, 0);
-          clip-path: inset(18% 0 52% 0);
         }
         91% {
           opacity: 0;
@@ -988,6 +982,15 @@
         to {
           opacity: 0;
         }
+      }
+
+      .anim-paused,
+      .anim-paused *,
+      .anim-paused::before,
+      .anim-paused::after,
+      .anim-paused *::before,
+      .anim-paused *::after {
+        animation-play-state: paused !important;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1205,8 +1208,16 @@
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         gap: 40px;
-        align-items: stretch;
+        align-items: start;
         margin-bottom: 48px;
+      }
+
+      .profile-intro-head {
+        margin-bottom: 28px;
+      }
+
+      .profile-intro-head .section-desc {
+        margin-top: 14px;
       }
 
       .story-block p {
@@ -1250,9 +1261,21 @@
       }
 
       .coaches-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 20px;
+      }
+
+      .coaches-grid > .coach-card,
+      .coaches-grid > .skeleton-card-box {
+        flex: 1 1 280px;
+        max-width: calc((100% - 41px) / 3);
+      }
+
+      .coaches-grid > .surface-card:not(.coach-card) {
+        flex: 1 1 100%;
+        max-width: 100%;
       }
 
       .coach-card {
@@ -1387,6 +1410,14 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
         scrollbar-color: var(--accent) var(--bg-subtle);
+      }
+
+      .achievements-track > :first-child {
+        margin-left: auto;
+      }
+
+      .achievements-track > :last-child {
+        margin-right: auto;
       }
 
       .achievements-track::-webkit-scrollbar {
@@ -1602,7 +1633,10 @@
         .profile-split {
           grid-template-columns: minmax(0, 1fr);
         }
-        .coaches-grid,
+        .coaches-grid > .coach-card,
+        .coaches-grid > .skeleton-card-box {
+          max-width: calc((100% - 21px) / 2);
+        }
         .skeleton-cards-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -1612,7 +1646,11 @@
       }
 
       @media (max-width: 600px) {
-        .coaches-grid,
+        .coaches-grid > .coach-card,
+        .coaches-grid > .skeleton-card-box {
+          flex-basis: 100%;
+          max-width: 100%;
+        }
         .age-groups-row,
         .mission-pillars-grid,
         .skeleton-cards-grid {
@@ -1773,6 +1811,14 @@
         -webkit-overflow-scrolling: touch;
         scrollbar-width: thin;
         scrollbar-color: var(--accent) var(--bg-subtle);
+      }
+
+      .gallery-track > :first-child {
+        margin-left: auto;
+      }
+
+      .gallery-track > :last-child {
+        margin-right: auto;
       }
 
       .gallery-track::-webkit-scrollbar {
@@ -2069,20 +2115,35 @@
       }
 
       .merch-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 20px;
       }
 
+      .merch-grid > .merch-card,
+      .merch-grid > .skeleton-card-box {
+        flex: 1 1 230px;
+        max-width: calc((100% - 61px) / 4);
+      }
+
+      .merch-grid > .surface-card:not(.merch-card) {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
       @media (max-width: 1024px) {
-        .merch-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .merch-grid > .merch-card,
+        .merch-grid > .skeleton-card-box {
+          max-width: calc((100% - 21px) / 2);
         }
       }
 
       @media (max-width: 560px) {
-        .merch-grid {
-          grid-template-columns: minmax(0, 1fr);
+        .merch-grid > .merch-card,
+        .merch-grid > .skeleton-card-box {
+          flex-basis: 100%;
+          max-width: 100%;
         }
       }
 
@@ -2153,20 +2214,32 @@
 
       /* ==================== SPONSORSHIP & DAFTAR SPONSOR ==================== */
       .sponsors-showcase-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 18px;
       }
 
+      .sponsors-showcase-grid > .sponsor-partner-card {
+        flex: 1 1 230px;
+        max-width: calc((100% - 55px) / 4);
+      }
+
+      .sponsors-showcase-grid > .surface-card:not(.sponsor-partner-card) {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
       @media (max-width: 1024px) {
-        .sponsors-showcase-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .sponsors-showcase-grid > .sponsor-partner-card {
+          max-width: calc((100% - 19px) / 2);
         }
       }
 
       @media (max-width: 560px) {
-        .sponsors-showcase-grid {
-          grid-template-columns: minmax(0, 1fr);
+        .sponsors-showcase-grid > .sponsor-partner-card {
+          flex-basis: 100%;
+          max-width: 100%;
         }
       }
 
@@ -2963,12 +3036,16 @@
                 class="hero-slide-img is-active"
                 src="/src/assets/images/hero_futsal_arena_1796640562150.jpg"
                 alt="Pertandingan dan sesi latihan tim futsal Ghaza Academy di arena indoor"
+                decoding="async"
+                fetchpriority="high"
                 referrerpolicy="no-referrer" />
               <img
                 id="heroSlideB"
                 class="hero-slide-img"
                 src="/src/assets/images/hero_futsal_arena_1796640562150.jpg"
                 alt="Dokumentasi aktivitas Ghaza Academy"
+                decoding="async"
+                loading="lazy"
                 referrerpolicy="no-referrer" />
             </div>
             <div class="hero-scrim"></div>
@@ -3140,25 +3217,22 @@
       <!-- Profil Tim -->
       <section id="profil" class="section">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">01. Profil Tim</p>
-              <h2
-                class="section-title typewriter-on-scroll"
-                data-typewriter-text="Karakter Kuat, Pembinaan Holistik"
-                aria-label="Karakter Kuat, Pembinaan Holistik">
-                Karakter Kuat, Pembinaan Holistik
-              </h2>
-            </div>
-            <p class="section-desc">
-              Berdiri sejak tahun 2026 sebagai wadah pembinaan futsal jangka
-              panjang yang menempatkan karakter, tanggung jawab, dan etika
-              bertanding sebagai fondasi prestasi.
-            </p>
-          </div>
-
           <div class="profile-split">
             <div class="story-block">
+              <div class="profile-intro-head">
+                <p class="section-kicker">01. Profil Tim</p>
+                <h2
+                  class="section-title typewriter-on-scroll"
+                  data-typewriter-text="Karakter Kuat, Pembinaan Holistik"
+                  aria-label="Karakter Kuat, Pembinaan Holistik">
+                  Karakter Kuat, Pembinaan Holistik
+                </h2>
+                <p class="section-desc">
+                  Berdiri sejak tahun 2026 sebagai wadah pembinaan futsal jangka
+                  panjang yang menempatkan karakter, tanggung jawab, dan etika
+                  bertanding sebagai fondasi prestasi.
+                </p>
+              </div>
               <h3
                 style="
                   font-family: var(--font-display);
@@ -3391,6 +3465,8 @@
           class="parallax-band-bg"
           src="/src/assets/images/gallery_training_drill_1796640561944.jpg"
           alt=""
+          loading="lazy"
+          decoding="async"
           referrerpolicy="no-referrer"
           onerror="this.style.display = 'none'" />
         <div class="parallax-band-scrim"></div>
@@ -5764,33 +5840,78 @@
             observer.observe(node);
           });
 
-          // Smooth GPU Scroll Parallax
+          // Smooth GPU Scroll Parallax & Offscreen Animation Pausing
+          var heroSection = document.getElementById("hero");
+          var marqueeBar = document.querySelector(".kinetic-marquee-bar");
           var heroTrack = document.getElementById("heroParallaxTrack");
           var bandEl = document.querySelector(".parallax-band");
           var bandImg = document.getElementById("parallaxBandBg");
+          var heroInView = true;
+          var bandInView = false;
+          var bandTop = 0;
+          var bandHeight = 290;
+          var viewportH = window.innerHeight || 800;
           var ticking = false;
+
+          function measureParallaxMetrics() {
+            viewportH = window.innerHeight || 800;
+            if (bandEl) {
+              bandTop = bandEl.offsetTop;
+              bandHeight = bandEl.offsetHeight || 290;
+            }
+          }
+
+          var perfObs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                var target = entry.target;
+                var visible = entry.isIntersecting;
+                target.classList.toggle("anim-paused", !visible);
+                if (target === heroSection) {
+                  heroInView = visible;
+                  window.__ghazaHeroVisible = visible;
+                } else if (target === bandEl) {
+                  bandInView = visible;
+                  if (visible) {
+                    measureParallaxMetrics();
+                    if (!ticking) {
+                      ticking = true;
+                      window.requestAnimationFrame(updateParallax);
+                    }
+                  }
+                }
+              });
+            },
+            { threshold: 0, rootMargin: "80px 0px" },
+          );
+
+          window.__ghazaHeroVisible = true;
+          if (heroSection) perfObs.observe(heroSection);
+          if (marqueeBar) perfObs.observe(marqueeBar);
+          if (bandEl) perfObs.observe(bandEl);
 
           function updateParallax() {
             ticking = false;
             var y = window.scrollY || window.pageYOffset || 0;
-            if (heroTrack && y < 900) {
+            if (heroTrack && heroInView && y < 900) {
               heroTrack.style.transform =
-                "translate3d(0, " + Math.round(y * 0.24) + "px, 0) scale(1.06)";
+                "translate3d(0, " + Math.round(y * 0.22) + "px, 0) scale(1.06)";
             }
-            if (bandEl && bandImg) {
-              var rect = bandEl.getBoundingClientRect();
-              var vh = window.innerHeight || 800;
-              if (rect.bottom > 0 && rect.top < vh) {
-                var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
-                bandImg.style.transform =
-                  "translate3d(0, " + Math.round(progress * -48) + "px, 0)";
-              }
+            if (bandEl && bandImg && bandInView) {
+              var progress =
+                (bandTop - y + bandHeight / 2 - viewportH / 2) / viewportH;
+              bandImg.style.transform =
+                "translate3d(0, " + Math.round(progress * -44) + "px, 0)";
             }
           }
 
+          window.addEventListener("resize", measureParallaxMetrics, {
+            passive: true,
+          });
           window.addEventListener(
             "scroll",
             function () {
+              if (!heroInView && !bandInView) return;
               if (!ticking) {
                 ticking = true;
                 window.requestAnimationFrame(updateParallax);
@@ -5798,6 +5919,7 @@
             },
             { passive: true },
           );
+          measureParallaxMetrics();
           updateParallax();
         }
 
@@ -5846,6 +5968,7 @@
 
         function advanceHeroSlide() {
           if (heroSlidePool.length < 2) return;
+          if (document.hidden || window.__ghazaHeroVisible === false) return;
           var publicEl = document.getElementById("publicView");
           if (publicEl && publicEl.classList.contains("hidden-view")) return;
 
@@ -5863,12 +5986,15 @@
           delete nextEl.dataset.fallbackApplied;
           nextEl.src = nextItem.src;
           nextEl.alt = nextItem.alt;
-          void nextEl.offsetWidth;
-          nextEl.classList.remove("is-instant");
 
-          currentEl.classList.remove("is-active");
-          currentEl.classList.add("is-leaving");
-          nextEl.classList.add("is-active");
+          window.requestAnimationFrame(function () {
+            nextEl.classList.remove("is-instant");
+            window.requestAnimationFrame(function () {
+              currentEl.classList.remove("is-active");
+              currentEl.classList.add("is-leaving");
+              nextEl.classList.add("is-active");
+            });
+          });
 
           heroActiveSlot = heroActiveSlot === "A" ? "B" : "A";
           heroSlideIndex = nextIndex;
@@ -6049,6 +6175,8 @@
               var thumb = el("img", "trophy-thumb");
               thumb.src = safeImg;
               thumb.alt = "Trophy " + item.title;
+              thumb.loading = "lazy";
+              thumb.decoding = "async";
               thumb.setAttribute("referrerpolicy", "no-referrer");
               thumb.onerror = function () {
                 var box = el("div", "trophy-icon-box");
@@ -6098,6 +6226,8 @@
               var img = el("img", "coach-avatar-img");
               img.src = safePhoto;
               img.alt = "Foto " + c.name;
+              img.loading = "lazy";
+              img.decoding = "async";
               img.setAttribute("referrerpolicy", "no-referrer");
               header.appendChild(img);
             } else {
@@ -6165,6 +6295,8 @@
               var img = el("img");
               img.src = safeImg;
               img.alt = item.title;
+              img.loading = "lazy";
+              img.decoding = "async";
               img.setAttribute("referrerpolicy", "no-referrer");
               img.onerror = function () {
                 img.style.display = "none";
@@ -6221,6 +6353,8 @@
               var img = el("img");
               img.src = safeLogo;
               img.alt = "Logo " + sp.name;
+              img.loading = "lazy";
+              img.decoding = "async";
               img.setAttribute("referrerpolicy", "no-referrer");
               img.onerror = function () {
                 logoBox.replaceChildren(
@@ -6336,6 +6470,8 @@
             var img = el("img");
             img.src = targetSrc;
             img.alt = item.name;
+            img.loading = "lazy";
+            img.decoding = "async";
             img.setAttribute("referrerpolicy", "no-referrer");
             img.onerror = function () {
               container.replaceChildren(createShieldSvgFallback(item.visual));
@@ -9511,6 +9647,14 @@
             var tickDelay = 1900;
 
             function stepHeroTypewriter() {
+              if (
+                document.hidden ||
+                window.__ghazaHeroVisible === false ||
+                publicView.classList.contains("hidden-view")
+              ) {
+                setTimeout(stepHeroTypewriter, 900);
+                return;
+              }
               var phrase = phrases[pIdx];
               if (isDeleting) {
                 charIdx -= 1;
@@ -9625,9 +9769,9 @@
         updateCartBadge();
 
         var minSkeletonDelay = new Promise(function (resolve) {
-          setTimeout(resolve, 600);
+          setTimeout(resolve, 180);
         });
-        var hardFallbackTimer = setTimeout(dismissInitialSkeleton, 2400);
+        var hardFallbackTimer = setTimeout(dismissInitialSkeleton, 2200);
 
         Promise.all([
           fetchPublicData().catch(function () {
