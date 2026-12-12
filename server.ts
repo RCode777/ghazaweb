@@ -6,8 +6,12 @@ import { createServer as createViteServer } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+const DEFAULT_PORT = Number(process.env.DEFAULT_APP_PORT) || 3000;
+const PORT =
+  process.env.NGINX_PORT && process.env.PORT === process.env.NGINX_PORT
+    ? DEFAULT_PORT
+    : Number(process.env.PORT) || DEFAULT_PORT;
 
 async function startServer() {
   const app = express();
@@ -22,6 +26,9 @@ async function startServer() {
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
+    app.get(['/admin', '/admin/*'], (_req, res) => {
+      res.sendFile(path.join(distDir, 'admin.html'));
+    });
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
