@@ -41,6 +41,13 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
+export function getSecondaryAuth() {
+  const secApp =
+    getApps().find((a) => a.name === 'ghaza-admin-provisioner') ||
+    initializeApp(firebaseConfig, 'ghaza-admin-provisioner');
+  return getAuth(secApp);
+}
+
 export async function testConnection(): Promise<void> {
   try {
     await getDoc(doc(dbLite, 'settings', 'public'));

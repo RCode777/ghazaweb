@@ -29,8 +29,8 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'systemsupport46@gmail.com' ||
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'systemsupport46@gmail.com') ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -292,7 +292,7 @@ service cloud.firestore {
 
     // RBAC Admins Registry
     match /admins/{adminId} {
-      allow get: if isValidId(adminId) && isVerifiedUser() && (request.auth.uid == adminId || isAdmin());
+      allow get: if isValidId(adminId) && isSignedIn() && (request.auth.uid == adminId || isAdmin());
       allow list: if isAdmin();
       allow create: if isValidId(adminId)
         && isValidAdminUser(incoming())

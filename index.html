@@ -3712,8 +3712,34 @@
                 justify-content: space-between;
                 gap: 8px;
               ">
-              <div class="admin-stat-value tabular" id="adminStatPlayers">
-                42
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                ">
+                <div class="admin-stat-value tabular" id="adminStatPlayers">
+                  42
+                </div>
+                <input
+                  id="playersCountInput"
+                  type="number"
+                  min="0"
+                  max="9999"
+                  step="1"
+                  value="42"
+                  aria-label="Ubah jumlah pemain aktif langsung"
+                  style="
+                    width: 68px;
+                    padding: 5px 8px;
+                    border-radius: 6px;
+                    border: 1px solid var(--border-strong);
+                    background: var(--bg-surface);
+                    color: var(--text-primary);
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    text-align: center;
+                  " />
               </div>
               <div class="qty-controls">
                 <button
@@ -3813,6 +3839,9 @@
             </button>
             <button type="button" class="seg-tab" data-admin-tab="messages">
               Pesan Masuk
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="admins">
+              Akun Admin
             </button>
           </div>
         </div>
@@ -4662,6 +4691,157 @@
             </div>
           </div>
         </div>
+
+        <!-- Tab 7: Akun Admin (Client Email/Password & UID) -->
+        <div id="adminTabAdmins" class="admin-grid-layout hidden-view">
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <form id="createClientAdminForm" class="surface-card">
+              <h2
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  margin: 0 0 8px;
+                ">
+                Buat Akun Admin Client (Email &amp; Password)
+              </h2>
+              <p
+                style="
+                  font-size: 0.86rem;
+                  color: var(--text-secondary);
+                  margin: 0 0 14px;
+                ">
+                Buat kredensial login khusus client tanpa perlu akun Google.
+                Akun otomatis didaftarkan sebagai Admin resmi.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div class="form-field">
+                  <label class="form-label" for="clientAdminEmail"
+                    >Email Admin Client</label
+                  >
+                  <input
+                    id="clientAdminEmail"
+                    class="form-control"
+                    type="email"
+                    placeholder="Contoh: admin@ghazaacademy.com"
+                    required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="clientAdminPassword"
+                    >Password Awal (Min. 6 Karakter)</label
+                  >
+                  <input
+                    id="clientAdminPassword"
+                    class="form-control"
+                    type="password"
+                    minlength="6"
+                    placeholder="Minimal 6 karakter"
+                    required />
+                </div>
+                <button
+                  type="submit"
+                  id="createClientAdminBtn"
+                  class="btn btn-primary"
+                  style="width: 100%; justify-content: center; margin-top: 4px">
+                  Buat &amp; Aktifkan Akun Client
+                </button>
+              </div>
+            </form>
+
+            <form id="registerAdminUidForm" class="surface-card">
+              <h3
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.15rem;
+                  margin: 0 0 8px;
+                ">
+                Daftarkan UID dari Firebase Console
+              </h3>
+              <p
+                style="
+                  font-size: 0.84rem;
+                  color: var(--text-secondary);
+                  margin: 0 0 12px;
+                ">
+                Jika akun email sudah dibuat lewat menu Authentication di
+                Firebase Console, tempelkan User UID dan emailnya di sini.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="form-field">
+                  <label class="form-label" for="regAdminUid">User UID</label>
+                  <input
+                    id="regAdminUid"
+                    class="form-control"
+                    type="text"
+                    placeholder="Contoh: 8xYz..."
+                    required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="regAdminEmail">Email Akun</label>
+                  <input
+                    id="regAdminEmail"
+                    class="form-control"
+                    type="email"
+                    placeholder="admin@ghazaacademy.com"
+                    required />
+                </div>
+                <button
+                  type="submit"
+                  id="registerAdminUidBtn"
+                  class="btn btn-outline"
+                  style="width: 100%; justify-content: center">
+                  Daftarkan ke Daftar Admin
+                </button>
+              </div>
+            </form>
+
+            <div
+              class="surface-card"
+              style="
+                font-size: 0.84rem;
+                color: var(--text-secondary);
+                border-color: rgba(241, 198, 42, 0.35);
+              ">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 4px">
+                Catatan Konfigurasi Firebase
+              </strong>
+              Pastikan metode <strong>Email/Password</strong> sudah diaktifkan di
+              Firebase Console (<em>Authentication &rarr; Sign-in method</em>) agar
+              client bisa login dan akun baru dapat dibuat dari panel ini.
+            </div>
+          </div>
+
+          <div class="table-panel">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 14px 16px 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              ">
+              <strong style="font-size: 0.95rem">Daftar Admin Terdaftar</strong>
+              <button
+                type="button"
+                id="refreshAdminsBtn"
+                class="btn btn-ghost btn-sm">
+                Muat Ulang
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Email Admin</th>
+                    <th>User UID</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4723,18 +4903,70 @@
             color: var(--text-secondary);
             margin: 0 0 18px;
           ">
-          Masuk menggunakan akun Google resmi pengurus Ghaza Academy untuk
-          mengelola data Firestore secara aman di cloud.
+          Masuk menggunakan Email &amp; Password admin atau akun Google resmi
+          pengurus Ghaza Academy.
         </p>
 
         <div
           id="loginErrorBox"
           class="form-feedback error"
           style="margin-bottom: 14px"></div>
+
+        <form
+          id="adminEmailLoginForm"
+          style="display: flex; flex-direction: column; gap: 12px">
+          <div class="form-field">
+            <label class="form-label" for="loginEmailInput">Email Admin</label>
+            <input
+              id="loginEmailInput"
+              class="form-control"
+              type="email"
+              autocomplete="email"
+              placeholder="admin@ghazaacademy.com"
+              required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="loginPasswordInput">Password</label>
+            <input
+              id="loginPasswordInput"
+              class="form-control"
+              type="password"
+              autocomplete="current-password"
+              minlength="6"
+              placeholder="Masukkan password admin"
+              required />
+          </div>
+          <button
+            type="submit"
+            id="emailAdminLoginBtn"
+            class="btn btn-primary"
+            style="width: 100%; justify-content: center">
+            Masuk dengan Email &amp; Password
+          </button>
+        </form>
+
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+          ">
+          <span
+            style="flex: 1; height: 1px; background: var(--border-subtle)"></span>
+          <span>atau</span>
+          <span
+            style="flex: 1; height: 1px; background: var(--border-subtle)"></span>
+        </div>
+
         <button
           type="button"
           id="googleAdminLoginBtn"
-          class="btn btn-primary"
+          class="btn btn-outline"
           style="width: 100%; justify-content: center; gap: 10px">
           Masuk dengan Akun Google Admin
         </button>
@@ -4960,6 +5192,7 @@
           merchFilter: "all",
           cart: [],
           adminEmail: "",
+          adminUsers: [],
         };
 
         // ==================== SAFE HELPERS (ANTI-XSS & SAFE URL) ====================
@@ -5138,15 +5371,29 @@
         function showAdminError(err) {
           var errMsg =
             err && err.message
-              ? err.message
+              ? String(err.message)
               : "Terjadi kesalahan saat menyimpan data.";
+          if (errMsg.charAt(0) === "{") {
+            try {
+              var parsed = JSON.parse(errMsg);
+              if (parsed && parsed.error) {
+                var rawErr = String(parsed.error);
+                if (rawErr.toLowerCase().indexOf("missing or insufficient permissions") !== -1) {
+                  errMsg =
+                    "Izin ditolak Firestore. Pastikan Anda masuk dengan akun Admin resmi Ghaza Academy.";
+                } else {
+                  errMsg = rawErr;
+                }
+              }
+            } catch (e) {}
+          }
           var box = document.getElementById("adminErrorBanner");
           if (box) {
             box.textContent = errMsg;
             box.className = "form-feedback error show";
             setTimeout(function () {
               box.className = "form-feedback error";
-            }, 5000);
+            }, 6000);
           }
           showToast({
             title: "Gagal Memproses",
@@ -5323,7 +5570,14 @@
         // ==================== FIREBASE DATA LOADER ====================
         function applyLoadedData(data) {
           state.seeded = data.seeded !== false;
-          state.playersCount = Number(data.playersCount) || 42;
+          var parsedPlayers = Number(data.playersCount);
+          state.playersCount =
+            data.playersCount !== undefined &&
+            data.playersCount !== null &&
+            Number.isFinite(parsedPlayers) &&
+            parsedPlayers >= 0
+              ? Math.trunc(parsedPlayers)
+              : 42;
           state.scheduleTypes =
             Array.isArray(data.scheduleTypes) && data.scheduleTypes.length
               ? data.scheduleTypes
@@ -6647,9 +6901,14 @@
           document
             .getElementById("adminTabMessages")
             .classList.toggle("hidden-view", target !== "messages");
+          document
+            .getElementById("adminTabAdmins")
+            .classList.toggle("hidden-view", target !== "admins");
           if (target === "messages") {
             state.unreadMessagesCount = 0;
             updateMessagesTabBadge();
+          } else if (target === "admins") {
+            loadAdminUsers();
           }
         }
 
@@ -6843,7 +7102,7 @@
                 showAdminView(skipHistory);
               } else if (status.authenticated && !status.isAdmin) {
                 openAuthModal(
-                  (status.email || "Akun Google ini") +
+                  (status.email || "Akun ini") +
                     " belum terdaftar sebagai Admin Ghaza Academy.",
                 );
               } else {
@@ -6935,6 +7194,44 @@
           });
 
         document
+          .getElementById("adminEmailLoginForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var btn = document.getElementById("emailAdminLoginBtn");
+            var errBox = document.getElementById("loginErrorBox");
+            var email = document.getElementById("loginEmailInput").value.trim();
+            var password = document.getElementById("loginPasswordInput").value;
+            errBox.className = "form-feedback error";
+            errBox.textContent = "";
+            btn.disabled = true;
+            btn.textContent = "Memverifikasi akun...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.signInAdminWithEmailPassword(email, password);
+              })
+              .then(function (res) {
+                state.adminEmail = res.email || "";
+                document.getElementById("loginPasswordInput").value = "";
+                closeModal("adminLoginModal");
+                showAdminView(false);
+                showToast({
+                  title: "Login Admin Berhasil",
+                  message: "Masuk sebagai " + (res.email || "Admin"),
+                  variant: "success",
+                });
+              })
+              .catch(function (err) {
+                errBox.className = "form-feedback error show";
+                errBox.textContent =
+                  err && err.message ? err.message : "Gagal login admin.";
+              })
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Masuk dengan Email & Password";
+              });
+          });
+
+        document
           .getElementById("googleAdminLoginBtn")
           .addEventListener("click", function () {
             var btn = document.getElementById("googleAdminLoginBtn");
@@ -7010,6 +7307,7 @@
               })
               .finally(function () {
                 state.adminEmail = "";
+                state.adminUsers = [];
                 showPublicView(false);
               });
           });
@@ -7026,6 +7324,10 @@
           document.getElementById("adminStatPlayers").textContent = String(
             state.playersCount,
           );
+          var pInput = document.getElementById("playersCountInput");
+          if (pInput && document.activeElement !== pInput) {
+            pInput.value = String(state.playersCount);
+          }
           document.getElementById("adminStatMerch").textContent = String(
             state.merch.length,
           );
@@ -7042,15 +7344,31 @@
           );
         }
 
-        document
-          .getElementById("incPlayerBtn")
-          .addEventListener("click", function () {
-            var next = state.playersCount + 1;
-            whenFirebaseReady()
+        var playersSaveTimer = null;
+        var playersSaveChain = Promise.resolve();
+        var lastPersistedPlayers = null;
+
+        function commitPlayersCount(targetCount) {
+          var clamped = Math.max(0, Math.min(9999, Math.trunc(Number(targetCount) || 0)));
+          if (lastPersistedPlayers === null) {
+            lastPersistedPlayers = state.playersCount;
+          }
+          state.playersCount = clamped;
+          renderAdminStats();
+          if (playersSaveTimer) {
+            clearTimeout(playersSaveTimer);
+          }
+          playersSaveTimer = setTimeout(function () {
+            var countToSave = state.playersCount;
+            playersSaveChain = playersSaveChain
+              .then(function () {
+                return whenFirebaseReady();
+              })
               .then(function (fb) {
-                return fb.updatePlayersCount(next);
+                return fb.updatePlayersCount(countToSave);
               })
               .then(function (d) {
+                lastPersistedPlayers = d.playersCount;
                 state.playersCount = d.playersCount;
                 renderAdminStats();
                 showToast({
@@ -7060,28 +7378,43 @@
                   variant: "success",
                 });
               })
-              .catch(showAdminError);
+              .catch(function (err) {
+                if (lastPersistedPlayers !== null) {
+                  state.playersCount = lastPersistedPlayers;
+                  renderAdminStats();
+                }
+                showAdminError(err);
+              });
+          }, 260);
+        }
+
+        document
+          .getElementById("incPlayerBtn")
+          .addEventListener("click", function () {
+            if (lastPersistedPlayers === null) lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(state.playersCount + 1);
           });
 
         document
           .getElementById("decPlayerBtn")
           .addEventListener("click", function () {
-            var next = Math.max(0, state.playersCount - 1);
-            whenFirebaseReady()
-              .then(function (fb) {
-                return fb.updatePlayersCount(next);
-              })
-              .then(function (d) {
-                state.playersCount = d.playersCount;
-                renderAdminStats();
-                showToast({
-                  title: "Statistik Diperbarui",
-                  message:
-                    "Jumlah pemain aktif kini " + d.playersCount + " atlet.",
-                  variant: "success",
-                });
-              })
-              .catch(showAdminError);
+            if (lastPersistedPlayers === null) lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(Math.max(0, state.playersCount - 1));
+          });
+
+        document
+          .getElementById("playersCountInput")
+          .addEventListener("change", function (e) {
+            var raw = Number(e.target.value);
+            if (!Number.isFinite(raw) || raw < 0 || raw > 9999) {
+              e.target.value = String(state.playersCount);
+              showAdminError(
+                new Error("Jumlah pemain harus antara 0 sampai 9999."),
+              );
+              return;
+            }
+            if (lastPersistedPlayers === null) lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(Math.trunc(raw));
           });
 
         function getFilteredAdminSchedules() {
@@ -7247,6 +7580,11 @@
               confirmLabel: "Hapus " + ids.length + " Jadwal",
             }).then(function (ok) {
               if (!ok) return;
+              var bulkBtn = document.getElementById("bulkDeleteSchedBtn");
+              if (bulkBtn) {
+                bulkBtn.disabled = true;
+                bulkBtn.textContent = "Menghapus...";
+              }
               whenFirebaseReady()
                 .then(function (fb) {
                   return fb.bulkDeleteSchedules(ids);
@@ -7264,7 +7602,13 @@
                     });
                   });
                 })
-                .catch(showAdminError);
+                .catch(showAdminError)
+                .finally(function () {
+                  if (bulkBtn) {
+                    bulkBtn.disabled = false;
+                    bulkBtn.textContent = "Hapus Terpilih";
+                  }
+                });
             });
           });
 
@@ -7412,6 +7756,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteSchedule(delId);
@@ -7429,7 +7775,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });
@@ -7671,6 +8021,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteMerch(delId);
@@ -7688,7 +8040,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });
@@ -7874,6 +8230,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteCoach(delId);
@@ -7891,7 +8249,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });
@@ -8202,6 +8564,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteGallery(delId);
@@ -8219,7 +8583,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });
@@ -8430,6 +8798,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteSponsor(delId);
@@ -8447,7 +8817,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });
@@ -8521,6 +8895,8 @@
               confirmLabel: "Ya, Hapus",
             }).then(function (ok) {
               if (!ok) return;
+              delBtn.disabled = true;
+              delBtn.textContent = "Menghapus...";
               whenFirebaseReady()
                 .then(function (fb) {
                   return fb.deleteMessage(id);
@@ -8535,7 +8911,192 @@
                     variant: "success",
                   });
                 })
-                .catch(showAdminError);
+                .catch(showAdminError)
+                .finally(function () {
+                  delBtn.disabled = false;
+                  delBtn.textContent = "Hapus";
+                });
+            });
+          });
+
+        // ==================== ADMIN ACCOUNTS MANAGEMENT ====================
+        function renderAdminUsers() {
+          var tbody = document.getElementById("adminUsersBody");
+          if (!tbody) return;
+          tbody.replaceChildren();
+          if (!state.adminUsers.length) {
+            var trEmpty = el("tr");
+            var tdEmpty = el(
+              "td",
+              null,
+              "Belum ada admin tambahan terdaftar. Gunakan formulir di samping untuk membuat akun Email & Password client.",
+            );
+            tdEmpty.colSpan = 3;
+            tdEmpty.style.textAlign = "center";
+            tdEmpty.style.padding = "24px";
+            tdEmpty.style.color = "var(--text-muted)";
+            trEmpty.appendChild(tdEmpty);
+            tbody.appendChild(trEmpty);
+            return;
+          }
+          state.adminUsers.forEach(function (adm) {
+            var tr = el("tr");
+            var tdEmail = el("td");
+            tdEmail.appendChild(el("strong", null, adm.email || "(Tanpa Email)"));
+            if (adm.isSelf) {
+              var badge = el("div", "meta-inline", "Akun Sedang Aktif");
+              badge.style.color = "var(--accent-gold)";
+              tdEmail.appendChild(badge);
+            }
+            tr.appendChild(tdEmail);
+
+            var tdUid = el("td", "tabular", adm.uid);
+            tdUid.style.fontSize = "0.8rem";
+            tdUid.style.wordBreak = "break-all";
+            tdUid.style.color = "var(--text-secondary)";
+            tr.appendChild(tdUid);
+
+            var tdAct = el("td");
+            if (!adm.isSelf) {
+              var delBtn = el(
+                "button",
+                "btn btn-outline btn-sm del-admin-btn",
+                "Hapus",
+              );
+              delBtn.type = "button";
+              delBtn.setAttribute("data-id", adm.uid);
+              tdAct.appendChild(delBtn);
+            } else {
+              tdAct.appendChild(el("span", "meta-inline", "Aktif"));
+            }
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function loadAdminUsers() {
+          whenFirebaseReady()
+            .then(function (fb) {
+              return fb.fetchAdminUsers();
+            })
+            .then(function (list) {
+              state.adminUsers = Array.isArray(list) ? list : [];
+              renderAdminUsers();
+            })
+            .catch(showAdminError);
+        }
+
+        document
+          .getElementById("refreshAdminsBtn")
+          .addEventListener("click", function () {
+            loadAdminUsers();
+          });
+
+        document
+          .getElementById("createClientAdminForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var emailInput = document.getElementById("clientAdminEmail");
+            var passInput = document.getElementById("clientAdminPassword");
+            var btn = document.getElementById("createClientAdminBtn");
+            var email = emailInput.value.trim();
+            var password = passInput.value;
+            btn.disabled = true;
+            btn.textContent = "Membuat akun client...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.createClientAdminAccount(email, password);
+              })
+              .then(function (created) {
+                emailInput.value = "";
+                passInput.value = "";
+                loadAdminUsers();
+                showToast({
+                  title: "Akun Admin Client Aktif",
+                  message:
+                    created.email +
+                    " siap dipakai untuk login dengan Email & Password.",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError)
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Buat & Aktifkan Akun Client";
+              });
+          });
+
+        document
+          .getElementById("registerAdminUidForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var uidInput = document.getElementById("regAdminUid");
+            var emailInput = document.getElementById("regAdminEmail");
+            var btn = document.getElementById("registerAdminUidBtn");
+            var uid = uidInput.value.trim();
+            var email = emailInput.value.trim();
+            btn.disabled = true;
+            btn.textContent = "Mendaftarkan UID...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.registerAdminUid(uid, email);
+              })
+              .then(function (created) {
+                uidInput.value = "";
+                emailInput.value = "";
+                loadAdminUsers();
+                showToast({
+                  title: "UID Admin Terdaftar",
+                  message: created.email + " kini memiliki akses Admin.",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError)
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Daftarkan ke Daftar Admin";
+              });
+          });
+
+        document
+          .getElementById("adminUsersBody")
+          .addEventListener("click", function (e) {
+            var delBtn = e.target.closest(".del-admin-btn");
+            if (!delBtn) return;
+            var uid = delBtn.getAttribute("data-id");
+            var target = state.adminUsers.find(function (a) {
+              return a.uid === uid;
+            });
+            confirmAction({
+              title: "Cabut Akses Admin?",
+              message:
+                "Akun " +
+                (target && target.email ? target.email : uid) +
+                " tidak akan bisa masuk ke dashboard admin lagi.",
+              confirmLabel: "Ya, Cabut Akses",
+            }).then(function (ok) {
+              if (!ok) return;
+              delBtn.disabled = true;
+              delBtn.textContent = "Menghapus...";
+              whenFirebaseReady()
+                .then(function (fb) {
+                  return fb.deleteAdminUser(uid);
+                })
+                .then(function () {
+                  loadAdminUsers();
+                  showToast({
+                    title: "Akses Admin Dicabut",
+                    message:
+                      (target && target.email ? target.email : uid) +
+                      " telah dihapus dari daftar Admin.",
+                    variant: "success",
+                  });
+                })
+                .catch(showAdminError)
+                .finally(function () {
+                  delBtn.disabled = false;
+                  delBtn.textContent = "Hapus";
+                });
             });
           });
 
@@ -8755,6 +9316,8 @@
                 confirmLabel: "Ya, Hapus",
               }).then(function (ok) {
                 if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
                 whenFirebaseReady()
                   .then(function (fb) {
                     return fb.deleteAchievement(delId);
@@ -8772,7 +9335,11 @@
                       variant: "success",
                     });
                   })
-                  .catch(showAdminError);
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
               });
             }
           });

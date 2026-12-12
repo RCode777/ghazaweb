@@ -1,5 +1,7 @@
 import {
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type User,
@@ -27,7 +29,7 @@ import {
   type Query,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { auth, db, dbLite, googleProvider } from './firebase';
+import { auth, db, dbLite, getSecondaryAuth, googleProvider } from './firebase';
 import { handleFirestoreError, OperationType } from './firestoreErrors';
 import {
   ALLOWED_CONTACT_TOPICS,
@@ -56,20 +58,58 @@ let authReady = false;
 let currentUser: User | null = null;
 let currentIsAdmin = false;
 let authWaiters: Array<() => void> = [];
+let settingsExistsKnown = false;
+let knownScheduleTypes: string[] = [...DEFAULT_SCHEDULE_TYPES];
 
 async function checkIsAdminUser(user: User | null): Promise<boolean> {
-  if (!user || !user.emailVerified) return false;
-  if ((user.email || '').toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL) {
+  if (!user) return false;
+  if (
+    user.emailVerified &&
+    (user.email || '').toLowerCase() === BOOTSTRAPPED_ADMIN_EMAIL
+  ) {
     return true;
   }
   try {
     const snap = await getDoc(doc(dbLite, 'admins', user.uid));
     return snap.exists();
   } catch (err) {
-    // Expected permission denial if non-admin checks anything else; own uid check is allowed by rules
     console.warn('Admin check failed:', err);
     return false;
   }
+}
+
+function formatAuthError(error: unknown): Error {
+  const code =
+    error && typeof error === 'object' && 'code' in error
+      ? String((error as { code?: unknown }).code)
+      : '';
+  if (code === 'auth/operation-not-allowed') {
+    return new Error(
+      'Login Email & Password belum diaktifkan di Firebase Console (Authentication > Sign-in method > aktifkan Email/Password).',
+    );
+  }
+  if (
+    code === 'auth/invalid-credential' ||
+    code === 'auth/wrong-password' ||
+    code === 'auth/user-not-found'
+  ) {
+    return new Error('Email atau password admin tidak valid.');
+  }
+  if (code === 'auth/invalid-email') {
+    return new Error('Format alamat email tidak valid.');
+  }
+  if (code === 'auth/email-already-in-use') {
+    return new Error(
+      'Email tersebut sudah terdaftar di Firebase Auth. Gunakan tab/formulir Daftarkan UID jika akun dibuat dari Firebase Console.',
+    );
+  }
+  if (code === 'auth/weak-password') {
+    return new Error('Password minimal 6 karakter.');
+  }
+  if (code === 'auth/too-many-requests') {
+    return new Error('Terlalu banyak percobaan login gagal. Coba beberapa saat lagi.');
+  }
+  return error instanceof Error ? error : new Error('Gagal memproses autentikasi.');
 }
 
 const authInitPromise = new Promise<void>((resolve) => {
@@ -90,12 +130,13 @@ async function waitForAuthReady(): Promise<void> {
 }
 
 function assertAdminOrThrow(): void {
-  if (!currentUser || !currentIsAdmin) {
-    throw new Error('Akses ditolak. Silakan masuk dengan akun Google Admin terlebih dahulu.');
+  if (!(auth.currentUser || currentUser) || !currentIsAdmin) {
+    throw new Error('Akses ditolak. Silakan masuk dengan akun Admin terlebih dahulu.');
   }
 }
 
 async function ensureSettingsExists(playersCount = DEFAULT_PLAYERS_COUNT, scheduleTypes = DEFAULT_SCHEDULE_TYPES): Promise<void> {
+  if (settingsExistsKnown) return;
   const settingsRef = doc(dbLite, 'settings', 'public');
   try {
     const snap = await getDoc(settingsRef);
@@ -106,7 +147,9 @@ async function ensureSettingsExists(playersCount = DEFAULT_PLAYERS_COUNT, schedu
         seeded: true,
         updatedAt: serverTimestamp(),
       });
+      knownScheduleTypes = scheduleTypes.slice(0, 20);
     }
+    settingsExistsKnown = true;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'settings/public');
   }
@@ -133,6 +176,7 @@ async function fetchPublicCollections(includeMessages: boolean) {
   try {
     const settingsSnap = await getDoc(doc(dbLite, 'settings', 'public'));
     if (settingsSnap.exists()) {
+      settingsExistsKnown = true;
       const sData = settingsSnap.data();
       seeded = Boolean(sData.seeded);
       if (typeof sData.playersCount === 'number' && Number.isInteger(sData.playersCount)) {
@@ -140,6 +184,7 @@ async function fetchPublicCollections(includeMessages: boolean) {
       }
       if (Array.isArray(sData.scheduleTypes) && sData.scheduleTypes.length > 0) {
         scheduleTypes = sData.scheduleTypes.map((t) => cleanText(t, 40)).filter((t) => t.length >= 2).slice(0, 20);
+        knownScheduleTypes = [...scheduleTypes];
       }
     }
   } catch (error) {
@@ -307,8 +352,41 @@ export const ghazaFirebase = {
     return {
       authenticated: Boolean(currentUser),
       isAdmin: currentIsAdmin,
+      uid: currentUser?.uid || '',
       email: currentUser?.email || '',
       displayName: currentUser?.displayName || '',
+    };
+  },
+
+  async signInAdminWithEmailPassword(rawEmail: string, rawPassword: string) {
+    const email = cleanText(rawEmail, 120);
+    const password = String(rawPassword || '');
+    if (!email || !email.includes('@') || password.length < 6) {
+      throw new Error('Masukkan email admin yang valid dan password minimal 6 karakter.');
+    }
+    let user: User;
+    try {
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      user = result.user;
+    } catch (err) {
+      throw formatAuthError(err);
+    }
+    currentUser = user;
+    currentIsAdmin = await checkIsAdminUser(user);
+    if (!currentIsAdmin) {
+      const uid = user.uid;
+      await signOut(auth);
+      currentUser = null;
+      throw new Error(
+        `Akun ${email} (UID: ${uid}) belum didaftarkan ke daftar Admin. Masuk dengan Google Admin utama dulu untuk mendaftarkannya di tab Akun Admin.`,
+      );
+    }
+    return {
+      authenticated: true,
+      isAdmin: true,
+      uid: user.uid,
+      email: user.email || email,
+      displayName: user.displayName || '',
     };
   },
 
@@ -328,6 +406,7 @@ export const ghazaFirebase = {
     return {
       authenticated: true,
       isAdmin: true,
+      uid: user.uid,
       email: user.email || '',
       displayName: user.displayName || '',
     };
@@ -337,6 +416,94 @@ export const ghazaFirebase = {
     await signOut(auth);
     currentUser = null;
     currentIsAdmin = false;
+  },
+
+  async fetchAdminUsers() {
+    await waitForAuthReady();
+    assertAdminOrThrow();
+    try {
+      const q = query(collection(dbLite, 'admins'), limit(50));
+      const snap = await getDocs(q);
+      return snap.docs.map((d) => ({
+        uid: d.id,
+        email: String(d.data().email || ''),
+        isSelf: d.id === (auth.currentUser || currentUser)?.uid,
+      }));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'admins');
+    }
+  },
+
+  async createClientAdminAccount(rawEmail: string, rawPassword: string) {
+    await waitForAuthReady();
+    assertAdminOrThrow();
+    const email = cleanText(rawEmail, 120).toLowerCase();
+    const password = String(rawPassword || '');
+    if (!email || !email.includes('@') || email.length < 5) {
+      throw new Error('Masukkan alamat email yang valid.');
+    }
+    if (password.length < 6) {
+      throw new Error('Password client minimal 6 karakter.');
+    }
+    const secAuth = getSecondaryAuth();
+    let newUid = '';
+    try {
+      const cred = await createUserWithEmailAndPassword(secAuth, email, password);
+      newUid = cred.user.uid;
+    } catch (err) {
+      throw formatAuthError(err);
+    } finally {
+      try {
+        await signOut(secAuth);
+      } catch {}
+    }
+
+    try {
+      await setDoc(doc(dbLite, 'admins', newUid), {
+        email,
+        createdAt: serverTimestamp(),
+      });
+      return { uid: newUid, email };
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, `admins/${newUid}`);
+    }
+  },
+
+  async registerAdminUid(rawUid: string, rawEmail: string) {
+    await waitForAuthReady();
+    assertAdminOrThrow();
+    const uid = validateDocId(rawUid);
+    const email = cleanText(rawEmail, 120).toLowerCase();
+    if (!uid) {
+      throw new Error('User UID tidak valid.');
+    }
+    if (!email || !email.includes('@') || email.length < 5) {
+      throw new Error('Email admin tidak valid.');
+    }
+    try {
+      await setDoc(doc(dbLite, 'admins', uid), {
+        email,
+        createdAt: serverTimestamp(),
+      });
+      return { uid, email };
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, `admins/${uid}`);
+    }
+  },
+
+  async deleteAdminUser(rawUid: string) {
+    await waitForAuthReady();
+    assertAdminOrThrow();
+    const uid = validateDocId(rawUid);
+    if (!uid) throw new Error('UID admin tidak valid.');
+    if (uid === (auth.currentUser || currentUser)?.uid) {
+      throw new Error('Tidak dapat menghapus akun Anda sendiri yang sedang aktif.');
+    }
+    try {
+      await deleteDoc(doc(dbLite, 'admins', uid));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `admins/${uid}`);
+    }
   },
 
   async fetchPublicData() {
@@ -524,22 +691,28 @@ export const ghazaFirebase = {
     }
     const settingsRef = doc(dbLite, 'settings', 'public');
     try {
-      const snap = await getDoc(settingsRef);
-      if (!snap.exists()) {
-        await setDoc(settingsRef, {
-          playersCount: count,
-          scheduleTypes: [...DEFAULT_SCHEDULE_TYPES],
-          seeded: true,
-          updatedAt: serverTimestamp(),
-        });
-      } else {
-        await updateDoc(settingsRef, {
-          playersCount: count,
-          updatedAt: serverTimestamp(),
-        });
-      }
+      await updateDoc(settingsRef, {
+        playersCount: count,
+        updatedAt: serverTimestamp(),
+      });
+      settingsExistsKnown = true;
       return { playersCount: count };
     } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? String((error as { code?: unknown }).code) : '';
+      if (code === 'not-found') {
+        try {
+          await setDoc(settingsRef, {
+            playersCount: count,
+            scheduleTypes: knownScheduleTypes.length ? [...knownScheduleTypes] : [...DEFAULT_SCHEDULE_TYPES],
+            seeded: true,
+            updatedAt: serverTimestamp(),
+          });
+          settingsExistsKnown = true;
+          return { playersCount: count };
+        } catch (createErr) {
+          handleFirestoreError(createErr, OperationType.WRITE, 'settings/public');
+        }
+      }
       handleFirestoreError(error, OperationType.UPDATE, 'settings/public');
     }
   },
@@ -569,12 +742,14 @@ export const ghazaFirebase = {
           seeded: true,
           updatedAt: serverTimestamp(),
         });
-      } else {
+      } else if (!hasDup) {
         await updateDoc(settingsRef, {
           scheduleTypes: nextTypes,
           updatedAt: serverTimestamp(),
         });
       }
+      settingsExistsKnown = true;
+      knownScheduleTypes = [...nextTypes];
       return { type: typeName, scheduleTypes: nextTypes };
     } catch (error) {
       handleFirestoreError(error, OperationType.UPDATE, 'settings/public');
@@ -607,7 +782,9 @@ export const ghazaFirebase = {
     }
 
     await ensureSettingsExists();
-    await this.addScheduleType(type);
+    if (!knownScheduleTypes.some((t) => t.toLowerCase() === type.toLowerCase())) {
+      await this.addScheduleType(type);
+    }
 
     if (editId) {
       const validId = validateDocId(editId);
