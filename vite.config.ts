@@ -9,6 +9,22 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'rewrite-admin-route',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url) {
+              const cleanPath = req.url.split('?')[0].replace(/\/+$/, '');
+              if (cleanPath === '/admin') {
+                const queryIdx = req.url.indexOf('?');
+                const suffix = queryIdx >= 0 ? req.url.slice(queryIdx) : '';
+                req.url = '/admin.html' + suffix;
+              }
+            }
+            next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -28,13 +44,26 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          admin: path.resolve(__dirname, 'admin.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
     optimizeDeps: {
-      entries: ['index.html', 'src/firebaseAcademyService.ts'],
+      entries: [
+        'index.html',
+        'admin.html',
+        'src/firebasePublicService.ts',
+        'src/firebaseAcademyService.ts',
+      ],
       include: [
         'firebase/app',
         'firebase/auth',

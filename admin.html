@@ -1,0 +1,5450 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Portal Admin — Ghaza Academy</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/src/assets/images/ghazaacademy.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ghaza_theme");
+          if (
+            saved === "dark" ||
+            (!saved &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      :root {
+        --bg-canvas: #ffffff;
+        --bg-surface: #f8f9fa;
+        --bg-elevated: #ffffff;
+        --bg-subtle: #f1f3f5;
+        --text-primary: #111111;
+        --text-secondary: #434850;
+        --text-muted: #666d77;
+        --border-hairline: rgba(17, 17, 17, 0.11);
+        --border-subtle: rgba(17, 17, 17, 0.11);
+        --border-strong: rgba(17, 17, 17, 0.22);
+        --accent: #f1c62a;
+        --accent-hover: #dfb315;
+        --accent-ink: #111111;
+        --accent-text: #856500;
+        --accent-gold: #856500;
+        --accent-tint: rgba(241, 198, 42, 0.14);
+        --nav-bg: rgba(255, 255, 255, 0.94);
+        --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+        --shadow-card:
+          0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.04);
+        --shadow-float: 0 10px 28px rgba(17, 17, 17, 0.14);
+        --status-ok: #15803d;
+        --status-warn: #b45309;
+        --status-danger: #b91c1c;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --font-display:
+          "Barlow Condensed", system-ui, -apple-system, sans-serif;
+        --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html.dark {
+        --bg-canvas: #0f0f0f;
+        --bg-surface: #1a1a1a;
+        --bg-elevated: #161616;
+        --bg-subtle: #222222;
+        --text-primary: #f8f9fa;
+        --text-secondary: #c9cdd3;
+        --text-muted: #939aa4;
+        --border-hairline: rgba(255, 255, 255, 0.11);
+        --border-subtle: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.24);
+        --accent: #f1c62a;
+        --accent-hover: #ffd645;
+        --accent-ink: #111111;
+        --accent-text: #f1c62a;
+        --accent-gold: #f1c62a;
+        --accent-tint: rgba(241, 198, 42, 0.16);
+        --nav-bg: rgba(15, 15, 15, 0.92);
+        --nav-bg-scrolled: rgba(15, 15, 15, 0.9);
+        --shadow-card:
+          0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.28);
+        --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.55);
+        --status-ok: #4ade80;
+        --status-warn: #fbbf24;
+        --status-danger: #f87171;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        overflow-x: hidden;
+        font-size: 16px;
+      }
+
+      body {
+        margin: 0;
+        width: 100%;
+        overflow-x: hidden;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 240ms ease,
+          color 240ms ease;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+        font-family: var(--font-mono);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 0 16px;
+        }
+      }
+
+      .site-header,
+      .surface-card,
+      .table-panel,
+      .modal-panel,
+      .theme-fab,
+      .form-control {
+        transition:
+          background-color 200ms ease,
+          color 200ms ease,
+          border-color 200ms ease,
+          transform 180ms var(--ease-out);
+      }
+
+      /* ==================== TOP BAR ==================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        height: 68px;
+        background-color: var(--nav-bg-scrolled);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--text-primary);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 10px 20px;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          transform 180ms var(--ease-out),
+          box-shadow 180ms ease,
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          #f6d34a 0%,
+          #f1c62a 55%,
+          #dfb315 100%
+        );
+        color: var(--accent-ink);
+        border-color: var(--accent);
+        box-shadow: 0 4px 14px rgba(241, 198, 42, 0.22);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          135deg,
+          #ffe066 0%,
+          #f1c62a 55%,
+          #e5b710 100%
+        );
+        transform: translateY(-2px);
+        box-shadow:
+          0 8px 26px rgba(241, 198, 42, 0.44),
+          0 0 18px rgba(241, 198, 42, 0.24);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--accent);
+        box-shadow:
+          0 0 0 1px var(--accent),
+          0 6px 18px rgba(241, 198, 42, 0.16);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border-color: var(--border-hairline);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .btn-danger {
+        background-color: var(--status-danger);
+        color: #ffffff;
+        border-color: transparent;
+      }
+
+      .btn-danger:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(185, 28, 28, 0.28);
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 8px 14px;
+        font-size: 0.84rem;
+      }
+
+      .section-kicker {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-text);
+        margin: 0 0 8px;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+        font-weight: 700;
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+
+      .surface-card {
+        position: relative;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        box-shadow: var(--shadow-card);
+      }
+
+      /* ==================== AUTH GATE ==================== */
+      .auth-gate-shell {
+        min-height: 100vh;
+        padding: 108px 16px 84px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(
+            circle at top right,
+            rgba(241, 198, 42, 0.1),
+            transparent 48%
+          ),
+          var(--bg-canvas);
+      }
+
+      .auth-gate-card {
+        width: 100%;
+        max-width: 440px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        box-shadow:
+          var(--shadow-float),
+          0 0 40px rgba(241, 198, 42, 0.08);
+      }
+
+      /* ==================== TABLES, FORMS & PREVIEWS ==================== */
+      .segmented-tabs {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .seg-tab {
+        min-height: 36px;
+        padding: 6px 14px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease;
+      }
+
+      .seg-tab:hover {
+        color: var(--text-primary);
+      }
+
+      .seg-tab.active {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .table-panel {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+        text-align: left;
+      }
+
+      th {
+        padding: 14px 18px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 14px 18px;
+        font-size: 0.92rem;
+        border-bottom: 1px solid var(--border-hairline);
+        color: var(--text-primary);
+        vertical-align: middle;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background-color: var(--bg-surface);
+      }
+
+      .meta-inline {
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .status-text {
+        font-weight: 600;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+
+      .status-ok {
+        color: var(--status-ok);
+      }
+      .status-warn {
+        color: var(--status-warn);
+      }
+      .status-muted {
+        color: var(--text-muted);
+      }
+
+      .coach-monogram {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        background-color: #111111;
+        color: var(--accent);
+        border: 1px solid rgba(241, 198, 42, 0.45);
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .trophy-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background-color: var(--accent-tint);
+        border: 1px solid rgba(241, 198, 42, 0.35);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: var(--accent-text);
+      }
+
+      .upload-preview-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+      }
+
+      .upload-preview-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        flex-shrink: 0;
+      }
+
+      .table-thumb {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--border-hairline);
+        background-color: #141414;
+        flex-shrink: 0;
+      }
+
+      .subphoto-admin-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .subphoto-admin-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border-hairline);
+        background: var(--bg-surface);
+      }
+
+      .subphoto-admin-item img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .subphoto-admin-cap {
+        padding: 4px 6px;
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .subphoto-remove-btn {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(15, 15, 15, 0.78);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .subphoto-remove-btn:hover {
+        background: #b91c1c;
+        border-color: #f87171;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .form-control {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-size: 0.92rem;
+      }
+
+      textarea.form-control {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(241, 198, 42, 0.2);
+      }
+
+      .form-feedback {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: none;
+      }
+
+      .form-feedback.show {
+        display: block;
+      }
+
+      .form-feedback.error {
+        background-color: rgba(185, 28, 28, 0.12);
+        border: 1px solid rgba(185, 28, 28, 0.3);
+        color: var(--status-danger);
+      }
+
+      /* ==================== ADMIN SHELL ==================== */
+      .hidden-view {
+        display: none !important;
+      }
+
+      .admin-shell {
+        padding-top: 96px;
+        padding-bottom: 96px;
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+      }
+
+      .admin-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 22px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .admin-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      @media (max-width: 900px) {
+        .admin-stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 500px) {
+        .admin-stats-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .admin-stat-label {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      .admin-stat-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .admin-grid-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      @media (max-width: 980px) {
+        .admin-grid-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .admin-actions-cell {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .admin-sched-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+      }
+
+      .admin-sched-type-add {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .admin-sched-type-add .form-control {
+        min-height: 36px;
+        padding: 6px 10px;
+        width: 195px;
+        font-size: 0.84rem;
+      }
+
+      @media (max-width: 600px) {
+        .admin-sched-type-add .form-control {
+          width: 100%;
+        }
+      }
+
+      .qty-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .qty-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        font-weight: 700;
+      }
+
+      .col-check {
+        width: 44px;
+        text-align: center;
+      }
+
+      .table-checkbox {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        vertical-align: middle;
+      }
+
+      tr.row-selected {
+        background-color: var(--accent-tint);
+      }
+
+      .sched-bulk-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 18px;
+        background-color: var(--accent-tint);
+        border-bottom: 1px solid rgba(241, 198, 42, 0.35);
+      }
+
+      /* ==================== MODALS & TOASTS ==================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        background-color: rgba(10, 10, 10, 0.76);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 460px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow:
+          var(--shadow-float),
+          0 0 40px rgba(241, 198, 42, 0.08);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .icon-close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+
+      .icon-close-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .toast-stack {
+        position: fixed;
+        top: 84px;
+        right: 20px;
+        z-index: 130;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: min(390px, calc(100vw - 32px));
+        pointer-events: none;
+      }
+
+      .toast-card {
+        position: relative;
+        overflow: hidden;
+        pointer-events: auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-strong);
+        box-shadow:
+          var(--shadow-float),
+          0 0 28px rgba(241, 198, 42, 0.16);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        animation: toastSlideIn 260ms var(--ease-out) forwards;
+      }
+
+      .toast-card.variant-success {
+        border-color: rgba(21, 128, 61, 0.45);
+      }
+
+      .toast-card.variant-info {
+        border-color: rgba(241, 198, 42, 0.55);
+      }
+
+      .toast-card.variant-danger {
+        border-color: rgba(185, 28, 28, 0.45);
+      }
+
+      .toast-card.is-leaving {
+        opacity: 0;
+        transform: translate3d(18px, 0, 0);
+        transition:
+          opacity 200ms ease,
+          transform 200ms ease;
+      }
+
+      .toast-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .toast-card.variant-success .toast-icon {
+        background-color: rgba(21, 128, 61, 0.14);
+        color: var(--status-ok);
+      }
+
+      .toast-card.variant-info .toast-icon {
+        background-color: var(--accent-tint);
+        color: var(--accent-text);
+      }
+
+      .toast-card.variant-danger .toast-icon {
+        background-color: rgba(185, 28, 28, 0.14);
+        color: var(--status-danger);
+      }
+
+      .toast-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .toast-title {
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 2px;
+      }
+
+      .toast-msg {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      .toast-progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background-color: var(--accent);
+        transform-origin: left center;
+        animation: toastProgress 3.6s linear forwards;
+      }
+
+      .toast-card.variant-success .toast-progress {
+        background-color: var(--status-ok);
+      }
+
+      .toast-card.variant-danger .toast-progress {
+        background-color: var(--status-danger);
+      }
+
+      @keyframes toastSlideIn {
+        from {
+          opacity: 0;
+          transform: translate3d(24px, -8px, 0) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      @keyframes toastProgress {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(0);
+        }
+      }
+
+      .confirm-icon-ring {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-color: rgba(185, 28, 28, 0.12);
+        border: 1px solid rgba(185, 28, 28, 0.28);
+        color: var(--status-danger);
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+      }
+
+      /* ==================== FLOATING THEME SWITCH ==================== */
+      .theme-fab {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 80;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background-color: var(--bg-elevated);
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        box-shadow: var(--shadow-float);
+      }
+
+      .theme-fab:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px) scale(1.03);
+        box-shadow:
+          0 0 22px rgba(241, 198, 42, 0.38),
+          var(--shadow-float);
+      }
+
+      .theme-fab svg {
+        width: 18px;
+        height: 18px;
+        color: var(--accent-text);
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 560px) {
+        .theme-fab {
+          left: 14px;
+          bottom: 14px;
+          padding: 0 13px;
+        }
+        .theme-fab-label {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="siteHeader" class="site-header">
+      <div class="container nav-inner">
+        <a
+          href="/"
+          class="brand"
+          aria-label="Kembali ke Website Ghaza Academy">
+          <img
+            src="/src/assets/images/ghazaacademy.png"
+            alt=""
+            style="height: 38px; width: auto" />
+          <span>Ghaza Academy · Admin</span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="/" class="btn btn-outline btn-sm">Website Publik</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== AUTH SESSION CHECK ==================== -->
+    <main id="adminAuthChecking" class="auth-gate-shell">
+      <div class="auth-gate-card" style="text-align: center">
+        <p class="section-kicker" style="margin-bottom: 6px">Portal Pengurus</p>
+        <h1 class="section-title" style="font-size: 1.7rem; margin-bottom: 10px">
+          Memeriksa Sesi Admin...
+        </h1>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary)">
+          Mohon tunggu sebentar, sistem sedang memverifikasi akses Firebase Anda.
+        </p>
+      </div>
+    </main>
+
+    <!-- ==================== STANDALONE ADMIN LOGIN SCREEN ==================== -->
+    <main id="adminLoginScreen" class="auth-gate-shell hidden-view">
+      <div class="auth-gate-card">
+        <p class="section-kicker" style="margin-bottom: 4px">
+          Akses Terbatas Pengurus
+        </p>
+        <h1 class="section-title" style="font-size: 1.9rem; margin-bottom: 8px">
+          Masuk Portal Admin
+        </h1>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0 0 18px;
+          ">
+          Masuk menggunakan Email &amp; Password admin atau akun Google resmi
+          pengurus Ghaza Academy.
+        </p>
+
+        <div
+          id="loginErrorBox"
+          class="form-feedback error"
+          style="margin-bottom: 14px"></div>
+
+        <form
+          id="adminEmailLoginForm"
+          style="display: flex; flex-direction: column; gap: 12px">
+          <div class="form-field">
+            <label class="form-label" for="loginEmailInput">Email Admin</label>
+            <input
+              id="loginEmailInput"
+              class="form-control"
+              type="email"
+              autocomplete="email"
+              placeholder="admin@ghazaacademy.com"
+              required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="loginPasswordInput">Password</label>
+            <input
+              id="loginPasswordInput"
+              class="form-control"
+              type="password"
+              autocomplete="current-password"
+              minlength="6"
+              placeholder="Masukkan password admin"
+              required />
+          </div>
+          <button
+            type="submit"
+            id="emailAdminLoginBtn"
+            class="btn btn-primary"
+            style="width: 100%; justify-content: center">
+            Masuk dengan Email &amp; Password
+          </button>
+        </form>
+
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+          ">
+          <span
+            style="
+              flex: 1;
+              height: 1px;
+              background: var(--border-subtle);
+            "></span>
+          <span>atau</span>
+          <span
+            style="
+              flex: 1;
+              height: 1px;
+              background: var(--border-subtle);
+            "></span>
+        </div>
+
+        <button
+          type="button"
+          id="googleAdminLoginBtn"
+          class="btn btn-outline"
+          style="width: 100%; justify-content: center; gap: 10px">
+          Masuk dengan Akun Google Admin
+        </button>
+
+        <div style="margin-top: 18px; text-align: center">
+          <a
+            href="/"
+            style="
+              font-size: 0.85rem;
+              font-weight: 600;
+              color: var(--text-secondary);
+            ">
+            &larr; Kembali ke Website Utama
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section
+      id="adminView"
+      class="admin-shell hidden-view"
+      aria-label="Dashboard Admin Ghaza Academy">
+      <div class="container">
+        <div class="admin-topbar">
+          <div>
+            <p class="section-kicker" style="margin-bottom: 4px">
+              Panel Manajemen Klub
+            </p>
+            <h1 class="section-title" style="font-size: 2rem">
+              Dashboard Admin Ghaza Academy
+            </h1>
+          </div>
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              flex-wrap: wrap;
+            ">
+            <button
+              type="button"
+              id="enableDeviceNotifBtn"
+              class="btn btn-ghost btn-sm">
+              Aktifkan Notif Perangkat
+            </button>
+            <a
+              href="/"
+              id="backToPublicBtn"
+              class="btn btn-outline btn-sm">
+              Lihat Website Publik
+            </a>
+            <button
+              type="button"
+              id="adminLogoutBtn"
+              class="btn btn-primary btn-sm">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="admin-stats-grid">
+          <div class="surface-card">
+            <div class="admin-stat-label">Pemain Aktif Akademi</div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+              ">
+              <div style="display: flex; align-items: center; gap: 6px">
+                <div class="admin-stat-value tabular" id="adminStatPlayers">
+                  42
+                </div>
+                <input
+                  id="playersCountInput"
+                  type="number"
+                  min="0"
+                  max="9999"
+                  step="1"
+                  value="42"
+                  aria-label="Ubah jumlah pemain aktif langsung"
+                  style="
+                    width: 68px;
+                    padding: 5px 8px;
+                    border-radius: 6px;
+                    border: 1px solid var(--border-strong);
+                    background: var(--bg-surface);
+                    color: var(--text-primary);
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    text-align: center;
+                  " />
+              </div>
+              <div class="qty-controls">
+                <button
+                  type="button"
+                  class="qty-btn"
+                  id="decPlayerBtn"
+                  aria-label="Kurangi jumlah pemain">
+                  -
+                </button>
+                <button
+                  type="button"
+                  class="qty-btn"
+                  id="incPlayerBtn"
+                  aria-label="Tambah jumlah pemain">
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="surface-card">
+            <div class="admin-stat-label">Total Item Merchandise</div>
+            <div class="admin-stat-value tabular" id="adminStatMerch">0</div>
+          </div>
+          <div class="surface-card">
+            <div class="admin-stat-label">Jadwal Aktif</div>
+            <div class="admin-stat-value tabular" id="adminStatSchedules">
+              0
+            </div>
+          </div>
+          <div class="surface-card">
+            <div class="admin-stat-label">Pesan &amp; Pengajuan Masuk</div>
+            <div class="admin-stat-value tabular" id="adminStatMessages">0</div>
+          </div>
+        </div>
+
+        <div
+          id="adminSeedBanner"
+          class="surface-card hidden-view"
+          style="
+            margin-bottom: 18px;
+            border-color: rgba(241, 198, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+          ">
+          <div>
+            <strong style="display: block; margin-bottom: 4px"
+              >Database Cloud Firestore Belum Diisi Data Awal</strong
+            >
+            <span style="font-size: 0.88rem; color: var(--text-secondary)">
+              Simpan data bawaan Ghaza Academy (jadwal, pelatih, galeri,
+              sponsor, merchandise, prestasi) ke Firestore agar dapat diedit dan
+              dihapus.
+            </span>
+          </div>
+          <button
+            type="button"
+            id="seedFirestoreBtn"
+            class="btn btn-primary btn-sm">
+            Simpan Data Bawaan ke Firestore
+          </button>
+        </div>
+
+        <div
+          id="adminErrorBanner"
+          class="form-feedback error"
+          role="alert"
+          style="margin-bottom: 18px"></div>
+
+        <!-- Admin Navigation Tabs -->
+        <div style="margin-bottom: 24px">
+          <div
+            class="segmented-tabs"
+            role="tablist"
+            aria-label="Menu manajemen admin">
+            <button
+              type="button"
+              class="seg-tab active"
+              data-admin-tab="schedules">
+              Manajemen Jadwal
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="coaches">
+              Manajemen Pelatih
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="gallery">
+              Manajemen Galeri
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="sponsors">
+              Manajemen Sponsor
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="merch">
+              Manajemen Merchandise
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="achievements">
+              Prestasi &amp; Trophy
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="messages">
+              Pesan Masuk
+            </button>
+            <button type="button" class="seg-tab" data-admin-tab="admins">
+              Akun Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Manajemen Jadwal -->
+        <div id="adminTabSchedules" class="admin-grid-layout">
+          <form id="adminScheduleForm" class="surface-card">
+            <h2
+              id="scheduleFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Jadwal Baru
+            </h2>
+            <input type="hidden" id="editScheduleId" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="schedDate"
+                  >Tanggal &amp; Jam</label
+                >
+                <input
+                  id="schedDate"
+                  class="form-control"
+                  type="text"
+                  placeholder="Sabtu, 20 Des · 19.00 WIB"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="schedTitle"
+                  >Nama Event / Lawan</label
+                >
+                <input
+                  id="schedTitle"
+                  class="form-control"
+                  type="text"
+                  placeholder="Ghaza Academy vs Garuda Futsal"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="schedType"
+                  >Jenis Jadwal / Tab (Pilih atau Ketik Baru)</label
+                >
+                <input
+                  id="schedType"
+                  class="form-control"
+                  type="text"
+                  list="schedTypeSuggestions"
+                  placeholder="Contoh: Turnamen, Latihan, Agenda 2027, Uji Coba"
+                  value="Turnamen"
+                  required />
+                <datalist id="schedTypeSuggestions"></datalist>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="schedVenue"
+                  >Lokasi / Venue</label
+                >
+                <input
+                  id="schedVenue"
+                  class="form-control"
+                  type="text"
+                  placeholder="GOR Ghaza Arena"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="schedCategory"
+                  >Kategori (Pilih atau Ketik Teks Bebas)</label
+                >
+                <input
+                  id="schedCategory"
+                  class="form-control"
+                  type="text"
+                  list="schedCategorySuggestions"
+                  placeholder="Contoh: KU-10, KU-14, Semua Kategori"
+                  value="KU-14"
+                  required />
+                <datalist id="schedCategorySuggestions">
+                  <option value="KU-10"></option>
+                  <option value="KU-14"></option>
+                  <option value="Semua Kategori"></option>
+                  <option value="Tim Utama"></option>
+                  <option value="U-18"></option>
+                  <option value="U-15"></option>
+                  <option value="U-12"></option>
+                </datalist>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="schedStatus">Status</label>
+                <select id="schedStatus" class="form-control">
+                  <option value="Terjadwal">Terjadwal</option>
+                  <option value="Berlangsung">Berlangsung</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Jadwal
+                </button>
+                <button
+                  type="button"
+                  id="cancelScheduleEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="admin-sched-toolbar">
+              <div
+                id="adminScheduleFilterTabs"
+                class="segmented-tabs"
+                role="tablist"
+                aria-label="Filter tab jadwal admin"></div>
+              <div class="admin-sched-type-add">
+                <input
+                  id="newSchedTypeInput"
+                  class="form-control"
+                  type="text"
+                  placeholder="Jenis tab baru (misal: Uji Coba)"
+                  maxlength="40" />
+                <button
+                  type="button"
+                  id="addSchedTypeBtn"
+                  class="btn btn-outline btn-sm">
+                  + Tambah Tab
+                </button>
+              </div>
+            </div>
+            <div id="schedBulkBar" class="sched-bulk-bar hidden-view">
+              <strong
+                id="schedSelectedCount"
+                class="tabular"
+                style="font-size: 0.88rem"
+                >0 jadwal dipilih</strong
+              >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                ">
+                <button
+                  type="button"
+                  id="clearSchedSelectionBtn"
+                  class="btn btn-ghost btn-sm">
+                  Batal Pilih
+                </button>
+                <button
+                  type="button"
+                  id="bulkDeleteSchedBtn"
+                  class="btn btn-danger btn-sm">
+                  Hapus Terpilih
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="col-check">
+                      <input
+                        type="checkbox"
+                        id="selectAllSchedCheckbox"
+                        class="table-checkbox"
+                        aria-label="Pilih semua jadwal di tab ini" />
+                    </th>
+                    <th>Waktu</th>
+                    <th>Program / Event</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminScheduleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Manajemen Pelatih -->
+        <div id="adminTabCoaches" class="admin-grid-layout hidden-view">
+          <form id="adminCoachForm" class="surface-card">
+            <h2
+              id="coachFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Pelatih / Official
+            </h2>
+            <input type="hidden" id="editCoachId" value="" />
+            <input type="hidden" id="coachPhotoData" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="coachName">Nama Lengkap</label>
+                <input
+                  id="coachName"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: Raka Alamsyah"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="coachRole"
+                  >Jabatan &amp; Lisensi</label
+                >
+                <input
+                  id="coachRole"
+                  class="form-control"
+                  type="text"
+                  placeholder="Head Coach · Lisensi Level 2"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="coachBio">Profil Singkat</label>
+                <textarea
+                  id="coachBio"
+                  class="form-control"
+                  style="min-height: 86px"
+                  placeholder="Pengalaman melatih dan spesialisasi taktik..."
+                  required></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="coachPhotoFile"
+                  >Upload Foto Pelatih (Opsional)</label
+                >
+                <input
+                  id="coachPhotoFile"
+                  class="form-control"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 8px 10px" />
+                <div
+                  id="coachPhotoPreviewWrap"
+                  class="upload-preview-row hidden-view">
+                  <img
+                    id="coachPhotoPreview"
+                    class="upload-preview-thumb"
+                    src=""
+                    alt="Preview foto pelatih" />
+                  <button
+                    type="button"
+                    id="clearCoachPhotoBtn"
+                    class="btn btn-ghost btn-sm">
+                    Hapus Foto
+                  </button>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Pelatih
+                </button>
+                <button
+                  type="button"
+                  id="cancelCoachEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Nama &amp; Jabatan</th>
+                    <th>Profil Singkat</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCoachesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Manajemen Galeri (Cover + Subfoto Album) -->
+        <div id="adminTabGallery" class="admin-grid-layout hidden-view">
+          <form id="adminGalleryForm" class="surface-card">
+            <h2
+              id="galleryFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Album Galeri
+            </h2>
+            <input type="hidden" id="editGalleryId" value="" />
+            <input type="hidden" id="galleryPhotoData" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="galleryTitle"
+                  >Judul Album / Kegiatan</label
+                >
+                <input
+                  id="galleryTitle"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: Uji Coba vs Tunas Muda"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="galleryMeta"
+                  >Kategori &amp; Lokasi</label
+                >
+                <input
+                  id="galleryMeta"
+                  class="form-control"
+                  type="text"
+                  placeholder="Pertandingan Resmi · GOR Bekasi"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="galleryPhotoFile"
+                  >Upload Foto Cover (Utama)</label
+                >
+                <input
+                  id="galleryPhotoFile"
+                  class="form-control"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 8px 10px" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="galleryPhotoUrl"
+                  >Atau URL Cover / Path</label
+                >
+                <input
+                  id="galleryPhotoUrl"
+                  class="form-control"
+                  type="text"
+                  placeholder="/src/assets/images/... atau https://..." />
+                <div
+                  id="galleryPhotoPreviewWrap"
+                  class="upload-preview-row hidden-view">
+                  <img
+                    id="galleryPhotoPreview"
+                    class="upload-preview-thumb"
+                    src=""
+                    alt="Preview cover galeri" />
+                  <button
+                    type="button"
+                    id="clearGalleryPhotoBtn"
+                    class="btn btn-ghost btn-sm">
+                    Hapus Cover
+                  </button>
+                </div>
+              </div>
+
+              <div
+                style="
+                  padding-top: 10px;
+                  border-top: 1px solid var(--border-hairline);
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                ">
+                <div class="form-field">
+                  <label class="form-label" for="gallerySubphotosFile"
+                    >Tambah Subfoto Lainnya (Bisa pilih banyak)</label
+                  >
+                  <input
+                    id="gallerySubphotosFile"
+                    class="form-control"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    style="padding: 8px 10px" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="gallerySubUrlInput"
+                    >Atau Tambah Subfoto via URL + Keterangan</label
+                  >
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <input
+                      id="gallerySubUrlInput"
+                      class="form-control"
+                      type="text"
+                      placeholder="https://... atau /src/assets/..."
+                      style="flex: 1 1 160px" />
+                    <input
+                      id="gallerySubCaptionInput"
+                      class="form-control"
+                      type="text"
+                      placeholder="Keterangan (opsional)"
+                      style="flex: 1 1 140px" />
+                    <button
+                      type="button"
+                      id="addGallerySubUrlBtn"
+                      class="btn btn-ghost btn-sm">
+                      + Tambah
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="gallerySubphotosList"
+                  class="subphoto-admin-grid"></div>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Album Galeri
+                </button>
+                <button
+                  type="button"
+                  id="cancelGalleryEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cover</th>
+                    <th>Judul Album &amp; Isi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminGalleryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Manajemen Sponsor -->
+        <div id="adminTabSponsors" class="admin-grid-layout hidden-view">
+          <form id="adminSponsorForm" class="surface-card">
+            <h2
+              id="sponsorFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Sponsor / Mitra
+            </h2>
+            <input type="hidden" id="editSponsorId" value="" />
+            <input type="hidden" id="sponsorLogoData" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="sponsorName"
+                  >Nama Sponsor / Perusahaan</label
+                >
+                <input
+                  id="sponsorName"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: Garuda Sportswear ID"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sponsorTier"
+                  >Kategori Kemitraan</label
+                >
+                <select id="sponsorTier" class="form-control">
+                  <option value="Main Partner">Main Partner</option>
+                  <option value="Official Kit & Apparel">
+                    Official Kit &amp; Apparel
+                  </option>
+                  <option value="Official Partner">Official Partner</option>
+                  <option value="Academy Supporter">Academy Supporter</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sponsorDesc"
+                  >Deskripsi Singkat Dukungan</label
+                >
+                <textarea
+                  id="sponsorDesc"
+                  class="form-control"
+                  style="min-height: 82px"
+                  placeholder="Peran atau bentuk dukungan sponsor untuk akademi..."
+                  required></textarea>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sponsorLogoFile"
+                  >Upload Logo Sponsor (Opsional)</label
+                >
+                <input
+                  id="sponsorLogoFile"
+                  class="form-control"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 8px 10px" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sponsorLogoUrl"
+                  >Atau URL Logo Sponsor</label
+                >
+                <input
+                  id="sponsorLogoUrl"
+                  class="form-control"
+                  type="text"
+                  placeholder="https://... (opsional)" />
+                <div
+                  id="sponsorLogoPreviewWrap"
+                  class="upload-preview-row hidden-view">
+                  <img
+                    id="sponsorLogoPreview"
+                    class="upload-preview-thumb"
+                    src=""
+                    alt="Preview logo sponsor" />
+                  <button
+                    type="button"
+                    id="clearSponsorLogoBtn"
+                    class="btn btn-ghost btn-sm">
+                    Hapus Logo
+                  </button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="sponsorWebsite"
+                  >Website Sponsor (Opsional)</label
+                >
+                <input
+                  id="sponsorWebsite"
+                  class="form-control"
+                  type="url"
+                  placeholder="https://namasponsor.co.id" />
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Sponsor
+                </button>
+                <button
+                  type="button"
+                  id="cancelSponsorEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Logo</th>
+                    <th>Nama &amp; Tier</th>
+                    <th>Deskripsi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSponsorsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Manajemen Merchandise -->
+        <div id="adminTabMerch" class="admin-grid-layout hidden-view">
+          <form id="adminMerchForm" class="surface-card">
+            <h2
+              id="merchFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Produk Store
+            </h2>
+            <input type="hidden" id="editMerchId" value="" />
+            <input type="hidden" id="merchPhotoData" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="merchName">Nama Produk</label>
+                <input
+                  id="merchName"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: Training Bibs Pro"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchCategory">Kategori</label>
+                <select id="merchCategory" class="form-control">
+                  <option value="Jersey">Jersey</option>
+                  <option value="Atribut">Atribut</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchPrice">Harga (IDR)</label>
+                <input
+                  id="merchPrice"
+                  class="form-control"
+                  type="number"
+                  min="10000"
+                  step="5000"
+                  placeholder="185000"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchStock">Stok Tersedia</label>
+                <input
+                  id="merchStock"
+                  class="form-control"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="25"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchSizes"
+                  >Pilihan Ukuran (pisahkan koma)</label
+                >
+                <input
+                  id="merchSizes"
+                  class="form-control"
+                  type="text"
+                  placeholder="S, M, L, XL"
+                  value="S, M, L, XL"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchPhotoFile"
+                  >Upload Foto Produk (Opsional)</label
+                >
+                <input
+                  id="merchPhotoFile"
+                  class="form-control"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 8px 10px" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchPhotoUrl"
+                  >Atau URL / Path Foto Produk</label
+                >
+                <input
+                  id="merchPhotoUrl"
+                  class="form-control"
+                  type="text"
+                  placeholder="/src/assets/images/... atau https://..." />
+                <div
+                  id="merchPhotoPreviewWrap"
+                  class="upload-preview-row hidden-view">
+                  <img
+                    id="merchPhotoPreview"
+                    class="upload-preview-thumb"
+                    src=""
+                    alt="Preview foto merchandise"
+                    referrerpolicy="no-referrer" />
+                  <button
+                    type="button"
+                    id="clearMerchPhotoBtn"
+                    class="btn btn-ghost btn-sm">
+                    Hapus Foto
+                  </button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="merchVisual"
+                  >Ilustrasi Cadangan (Jika Tanpa Foto)</label
+                >
+                <select id="merchVisual" class="form-control">
+                  <option value="home-jersey">
+                    Foto Jersey Home (Hitam/Emas)
+                  </option>
+                  <option value="away-kit">Foto Kit Away (Putih/Emas)</option>
+                  <option value="svg-jacket">Ilustrasi Jaket Latihan</option>
+                  <option value="svg-socks">
+                    Ilustrasi Kaos Kaki / Atribut
+                  </option>
+                </select>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Produk
+                </button>
+                <button
+                  type="button"
+                  id="cancelMerchEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMerchBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 6: Manajemen Prestasi & Trophy -->
+        <div id="adminTabAchievements" class="admin-grid-layout hidden-view">
+          <form id="adminAchievementForm" class="surface-card">
+            <h2
+              id="achievementFormTitle"
+              style="
+                font-family: var(--font-display);
+                font-size: 1.4rem;
+                margin: 0 0 16px;
+              ">
+              Tambah Prestasi / Trophy
+            </h2>
+            <input type="hidden" id="editAchievementId" value="" />
+            <input type="hidden" id="achPhotoData" value="" />
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="form-field">
+                <label class="form-label" for="achYear">Tahun</label>
+                <input
+                  id="achYear"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: 2026"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="achTitle"
+                  >Nama Prestasi / Trophy</label
+                >
+                <input
+                  id="achTitle"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: Juara Specs Liga AAFI Sumut"
+                  required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="achCategory"
+                  >Kategori / Tingkat (Opsional)</label
+                >
+                <input
+                  id="achCategory"
+                  class="form-control"
+                  type="text"
+                  placeholder="Contoh: KU-14 Regional" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="achPhotoFile"
+                  >Upload Foto Trophy (Opsional)</label
+                >
+                <input
+                  id="achPhotoFile"
+                  class="form-control"
+                  type="file"
+                  accept="image/*"
+                  style="padding: 8px 10px" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="achPhotoUrl"
+                  >Atau URL Foto Trophy (Opsional)</label
+                >
+                <input
+                  id="achPhotoUrl"
+                  class="form-control"
+                  type="text"
+                  placeholder="/src/assets/images/... atau https://..." />
+                <div
+                  id="achPhotoPreviewWrap"
+                  class="upload-preview-row hidden-view">
+                  <img
+                    id="achPhotoPreview"
+                    class="upload-preview-thumb"
+                    src=""
+                    alt="Preview foto trophy"
+                    referrerpolicy="no-referrer" />
+                  <button
+                    type="button"
+                    id="clearAchPhotoBtn"
+                    class="btn btn-ghost btn-sm">
+                    Hapus Foto
+                  </button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="achDesc"
+                  >Keterangan Singkat</label
+                >
+                <textarea
+                  id="achDesc"
+                  class="form-control"
+                  placeholder="Ringkasan pencapaian tim pada turnamen atau ajang tersebut..."
+                  required></textarea>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button type="submit" class="btn btn-primary" style="flex: 1">
+                  Simpan Prestasi
+                </button>
+                <button
+                  type="button"
+                  id="cancelAchievementEditBtn"
+                  class="btn btn-ghost hidden-view">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Trophy</th>
+                    <th>Tahun &amp; Prestasi</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAchievementsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 7: Pesan Masuk -->
+        <div id="adminTabMessages" class="hidden-view">
+          <div class="table-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Pengirim</th>
+                    <th>Kontak</th>
+                    <th>Keperluan</th>
+                    <th>Pesan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMessagesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 8: Akun Admin (Client Email/Password & UID) -->
+        <div id="adminTabAdmins" class="admin-grid-layout hidden-view">
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <form id="createClientAdminForm" class="surface-card">
+              <h2
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  margin: 0 0 8px;
+                ">
+                Buat Akun Admin Client (Email &amp; Password)
+              </h2>
+              <p
+                style="
+                  font-size: 0.86rem;
+                  color: var(--text-secondary);
+                  margin: 0 0 14px;
+                ">
+                Buat kredensial login khusus client tanpa perlu akun Google.
+                Akun otomatis didaftarkan sebagai Admin resmi.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 12px">
+                <div class="form-field">
+                  <label class="form-label" for="clientAdminEmail"
+                    >Email Admin Client</label
+                  >
+                  <input
+                    id="clientAdminEmail"
+                    class="form-control"
+                    type="email"
+                    placeholder="Contoh: admin@ghazaacademy.com"
+                    required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="clientAdminPassword"
+                    >Password Awal (Min. 6 Karakter)</label
+                  >
+                  <input
+                    id="clientAdminPassword"
+                    class="form-control"
+                    type="password"
+                    minlength="6"
+                    placeholder="Minimal 6 karakter"
+                    required />
+                </div>
+                <button
+                  type="submit"
+                  id="createClientAdminBtn"
+                  class="btn btn-primary"
+                  style="width: 100%; justify-content: center; margin-top: 4px">
+                  Buat &amp; Aktifkan Akun Client
+                </button>
+              </div>
+            </form>
+
+            <form id="registerAdminUidForm" class="surface-card">
+              <h3
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.15rem;
+                  margin: 0 0 8px;
+                ">
+                Daftarkan UID dari Firebase Console
+              </h3>
+              <p
+                style="
+                  font-size: 0.84rem;
+                  color: var(--text-secondary);
+                  margin: 0 0 12px;
+                ">
+                Jika akun email sudah dibuat lewat menu Authentication di
+                Firebase Console, tempelkan User UID dan emailnya di sini.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div class="form-field">
+                  <label class="form-label" for="regAdminUid">User UID</label>
+                  <input
+                    id="regAdminUid"
+                    class="form-control"
+                    type="text"
+                    placeholder="Contoh: 8xYz..."
+                    required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="regAdminEmail"
+                    >Email Akun</label
+                  >
+                  <input
+                    id="regAdminEmail"
+                    class="form-control"
+                    type="email"
+                    placeholder="admin@ghazaacademy.com"
+                    required />
+                </div>
+                <button
+                  type="submit"
+                  id="registerAdminUidBtn"
+                  class="btn btn-outline"
+                  style="width: 100%; justify-content: center">
+                  Daftarkan ke Daftar Admin
+                </button>
+              </div>
+            </form>
+
+            <div
+              class="surface-card"
+              style="
+                font-size: 0.84rem;
+                color: var(--text-secondary);
+                border-color: rgba(241, 198, 42, 0.35);
+              ">
+              <strong
+                style="
+                  color: var(--text-primary);
+                  display: block;
+                  margin-bottom: 4px;
+                ">
+                Catatan Konfigurasi Firebase
+              </strong>
+              Pastikan metode <strong>Email/Password</strong> sudah diaktifkan
+              di Firebase Console (<em>Authentication &rarr; Sign-in method</em
+              >) agar client bisa login dan akun baru dapat dibuat dari panel
+              ini.
+            </div>
+          </div>
+
+          <div class="table-panel">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 14px 16px 10px;
+                border-bottom: 1px solid var(--border-subtle);
+              ">
+              <strong style="font-size: 0.95rem">Daftar Admin Terdaftar</strong>
+              <button
+                type="button"
+                id="refreshAdminsBtn"
+                class="btn btn-ghost btn-sm">
+                Muat Ulang
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Email Admin</th>
+                    <th>User UID</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLOATING THEME SWITCH (BOTTOM-LEFT) ==================== -->
+    <button
+      type="button"
+      id="themeToggleBtn"
+      class="theme-fab"
+      aria-label="Ganti tema tampilan gelap atau terang">
+      <svg
+        id="themeIconSun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        style="display: none"
+        aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg
+        id="themeIconMoon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <span class="theme-fab-label" id="themeFabLabel">Mode Gelap</span>
+    </button>
+
+    <!-- Custom Stylish Delete Confirmation Modal -->
+    <div id="confirmModal" class="modal-backdrop" aria-hidden="true">
+      <div
+        class="modal-panel"
+        style="max-width: 420px"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirmModalTitle"
+        aria-describedby="confirmModalMsg">
+        <div class="confirm-icon-ring" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            <line x1="10" y1="11" x2="10" y2="17" />
+            <line x1="14" y1="11" x2="14" y2="17" />
+          </svg>
+        </div>
+        <h2
+          id="confirmModalTitle"
+          class="modal-title"
+          style="margin-bottom: 8px">
+          Konfirmasi Hapus Data
+        </h2>
+        <p
+          id="confirmModalMsg"
+          style="
+            margin: 0 0 22px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--text-secondary);
+          ">
+          Data yang dihapus tidak dapat dikembalikan. Lanjutkan?
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: flex-end">
+          <button
+            type="button"
+            id="confirmCancelBtn"
+            class="btn btn-ghost btn-sm">
+            Batal
+          </button>
+          <button type="button" id="confirmOkBtn" class="btn btn-danger btn-sm">
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stylish Live Alert / Toast Notification Stack -->
+    <div
+      id="adminToastStack"
+      class="toast-stack"
+      aria-live="polite"
+      aria-atomic="true"></div>
+
+    <script type="module" src="/src/firebaseAcademyService.ts"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var BASE_PAGE_TITLE = "Portal Admin — Ghaza Academy";
+        var THEME_KEY = "ghaza_theme";
+        var notifUnsubscribe = null;
+
+        function whenFirebaseReady() {
+          if (window.ghazaFirebase) {
+            return Promise.resolve(window.ghazaFirebase);
+          }
+          return new Promise(function (resolve) {
+            window.addEventListener("ghaza:firebase-ready", function onReady() {
+              window.removeEventListener("ghaza:firebase-ready", onReady);
+              resolve(window.ghazaFirebase);
+            });
+          });
+        }
+
+        var state = {
+          seeded: true,
+          schedules: [],
+          scheduleTypes: ["Turnamen", "Latihan", "Agenda 2027"],
+          selectedScheduleIds: [],
+          merch: [],
+          coaches: [],
+          gallery: [],
+          sponsors: [],
+          achievements: [],
+          gallerySubphotos: [],
+          playersCount: 42,
+          messages: [],
+          unreadMessagesCount: 0,
+          adminScheduleFilter: "all",
+          adminEmail: "",
+          adminUsers: [],
+        };
+
+        // ==================== SAFE HELPERS ====================
+        function formatRupiah(num) {
+          return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function sanitizeSafeImageSrc(url) {
+          if (typeof url !== "string") return "";
+          var trimmed = url.trim();
+          if (!trimmed) return "";
+          if (/^\/src\/assets\/images\/[a-zA-Z0-9._-]+$/.test(trimmed))
+            return trimmed;
+          if (
+            /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(
+              trimmed,
+            )
+          )
+            return trimmed;
+          try {
+            var parsed = new URL(trimmed, window.location.origin);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              return parsed.href;
+            }
+          } catch (e) {}
+          return "";
+        }
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined && text !== null)
+            node.textContent = String(text);
+          return node;
+        }
+
+        function statusClass(status) {
+          if (status === "Berlangsung") return "status-ok";
+          if (status === "Terjadwal") return "status-warn";
+          return "status-muted";
+        }
+
+        function getInitials(name) {
+          return (
+            String(name || "GA")
+              .trim()
+              .split(/\s+/)
+              .slice(0, 2)
+              .map(function (w) {
+                return w.charAt(0).toUpperCase();
+              })
+              .join("") || "GA"
+          );
+        }
+
+        function createShieldSvgFallback(kind) {
+          var svgNS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", "0 0 180 180");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("aria-hidden", "true");
+          svg.style.width = "70%";
+          svg.style.height = "70%";
+
+          if (kind === "svg-jacket") {
+            var p1 = document.createElementNS(svgNS, "path");
+            p1.setAttribute(
+              "d",
+              "M56 38L74 28H106L124 38L150 66L134 86L122 76V150H58V76L46 86L30 66L56 38Z",
+            );
+            p1.setAttribute("fill", "#181818");
+            p1.setAttribute("stroke", "#f1c62a");
+            p1.setAttribute("stroke-width", "3");
+            var l1 = document.createElementNS(svgNS, "line");
+            l1.setAttribute("x1", "90");
+            l1.setAttribute("y1", "30");
+            l1.setAttribute("x2", "90");
+            l1.setAttribute("y2", "150");
+            l1.setAttribute("stroke", "#f1c62a");
+            l1.setAttribute("stroke-width", "2.5");
+            svg.appendChild(p1);
+            svg.appendChild(l1);
+          } else {
+            var p2 = document.createElementNS(svgNS, "path");
+            p2.setAttribute(
+              "d",
+              "M62 34H94V104L126 122C133 126 136 135 131 142C127 148 119 150 112 146L66 124C63 121 62 117 62 112V34Z",
+            );
+            p2.setAttribute("fill", "#181818");
+            p2.setAttribute("stroke", "#f1c62a");
+            p2.setAttribute("stroke-width", "3");
+            svg.appendChild(p2);
+          }
+          return svg;
+        }
+
+        function createTrophySvg(size) {
+          var ns = "http://www.w3.org/2000/svg";
+          var dim = String(size || 24);
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("width", dim);
+          svg.setAttribute("height", dim);
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "#f1c62a");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+
+          var paths = [
+            "M6 9H4.5a2.5 2.5 0 0 1 0-5H6",
+            "M18 9h1.5a2.5 2.5 0 0 0 0-5H18",
+            "M4 22h16",
+            "M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22",
+            "M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22",
+            "M18 2H6v7a6 6 0 0 0 12 0V2Z",
+          ];
+          paths.forEach(function (d) {
+            var p = document.createElementNS(ns, "path");
+            p.setAttribute("d", d);
+            svg.appendChild(p);
+          });
+          return svg;
+        }
+
+        function createToastIconSvg(variant) {
+          var ns = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("width", "18");
+          svg.setAttribute("height", "18");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          var p = document.createElementNS(ns, "path");
+          if (variant === "danger") {
+            p.setAttribute("d", "M18 6L6 18M6 6l12 12");
+          } else if (variant === "info") {
+            p.setAttribute(
+              "d",
+              "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
+            );
+          } else {
+            p.setAttribute("d", "M20 6L9 17l-5-5");
+          }
+          svg.appendChild(p);
+          return svg;
+        }
+
+        function showToast(opts) {
+          var stack = document.getElementById("adminToastStack");
+          if (!stack) return;
+          var cfg = opts || {};
+          var variant = cfg.variant || "success";
+          var card = el("div", "toast-card variant-" + variant);
+
+          var iconWrap = el("div", "toast-icon");
+          iconWrap.appendChild(createToastIconSvg(variant));
+          card.appendChild(iconWrap);
+
+          var body = el("div", "toast-body");
+          body.appendChild(el("div", "toast-title", cfg.title || "Berhasil"));
+          if (cfg.message) {
+            body.appendChild(el("p", "toast-msg", cfg.message));
+          }
+          if (cfg.actionLabel && typeof cfg.onAction === "function") {
+            var actBtn = el(
+              "button",
+              "btn btn-outline btn-sm",
+              cfg.actionLabel,
+            );
+            actBtn.type = "button";
+            actBtn.style.marginTop = "8px";
+            actBtn.style.minHeight = "30px";
+            actBtn.style.padding = "4px 10px";
+            actBtn.addEventListener("click", function () {
+              cfg.onAction();
+              dismissCard();
+            });
+            body.appendChild(actBtn);
+          }
+          card.appendChild(body);
+
+          var closeBtn = el("button", "icon-close-btn", "\u00D7");
+          closeBtn.type = "button";
+          closeBtn.style.width = "28px";
+          closeBtn.style.height = "28px";
+          closeBtn.style.flexShrink = "0";
+          closeBtn.setAttribute("aria-label", "Tutup notifikasi");
+          card.appendChild(closeBtn);
+
+          var bar = el("div", "toast-progress");
+          card.appendChild(bar);
+          stack.appendChild(card);
+
+          while (stack.children.length > 4) {
+            stack.removeChild(stack.firstElementChild);
+          }
+
+          var dismissed = false;
+          function dismissCard() {
+            if (dismissed) return;
+            dismissed = true;
+            card.classList.add("is-leaving");
+            setTimeout(function () {
+              if (card.parentNode) card.parentNode.removeChild(card);
+            }, 220);
+          }
+
+          closeBtn.addEventListener("click", dismissCard);
+          setTimeout(dismissCard, Number(cfg.duration) || 3600);
+        }
+
+        function confirmAction(opts) {
+          var cfg = opts || {};
+          var modal = document.getElementById("confirmModal");
+          var titleEl = document.getElementById("confirmModalTitle");
+          var msgEl = document.getElementById("confirmModalMsg");
+          var okBtn = document.getElementById("confirmOkBtn");
+          var cancelBtn = document.getElementById("confirmCancelBtn");
+          if (!modal || !okBtn || !cancelBtn) return Promise.resolve(false);
+
+          titleEl.textContent = cfg.title || "Konfirmasi Hapus Data";
+          msgEl.textContent =
+            cfg.message ||
+            "Data yang dihapus tidak dapat dikembalikan. Lanjutkan?";
+          okBtn.textContent = cfg.confirmLabel || "Ya, Hapus";
+
+          return new Promise(function (resolve) {
+            var settled = false;
+            function finish(result) {
+              if (settled) return;
+              settled = true;
+              modal.classList.remove("open");
+              modal.setAttribute("aria-hidden", "true");
+              okBtn.removeEventListener("click", onOk);
+              cancelBtn.removeEventListener("click", onCancel);
+              modal.removeEventListener("click", onBackdrop);
+              document.removeEventListener("keydown", onEsc);
+              resolve(result);
+            }
+            function onOk() {
+              finish(true);
+            }
+            function onCancel() {
+              finish(false);
+            }
+            function onBackdrop(ev) {
+              if (ev.target === modal) finish(false);
+            }
+            function onEsc(ev) {
+              if (ev.key === "Escape") finish(false);
+            }
+
+            okBtn.addEventListener("click", onOk);
+            cancelBtn.addEventListener("click", onCancel);
+            modal.addEventListener("click", onBackdrop);
+            document.addEventListener("keydown", onEsc);
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+            cancelBtn.focus();
+          });
+        }
+
+        function showAdminError(err) {
+          var errMsg =
+            err && err.message
+              ? String(err.message)
+              : "Terjadi kesalahan saat menyimpan data.";
+          if (errMsg.charAt(0) === "{") {
+            try {
+              var parsed = JSON.parse(errMsg);
+              if (parsed && parsed.error) {
+                var rawErr = String(parsed.error);
+                if (
+                  rawErr
+                    .toLowerCase()
+                    .indexOf("missing or insufficient permissions") !== -1
+                ) {
+                  errMsg =
+                    "Izin ditolak Firestore. Pastikan Anda masuk dengan akun Admin resmi Ghaza Academy.";
+                } else {
+                  errMsg = rawErr;
+                }
+              }
+            } catch (e) {}
+          }
+          var box = document.getElementById("adminErrorBanner");
+          if (box) {
+            box.textContent = errMsg;
+            box.className = "form-feedback error show";
+            setTimeout(function () {
+              box.className = "form-feedback error";
+            }, 6000);
+          }
+          showToast({
+            title: "Gagal Memproses",
+            message: errMsg,
+            variant: "danger",
+          });
+        }
+
+        // ==================== THEME TOGGLE ====================
+        var themeBtn = document.getElementById("themeToggleBtn");
+        var sunIcon = document.getElementById("themeIconSun");
+        var moonIcon = document.getElementById("themeIconMoon");
+        var themeLabel = document.getElementById("themeFabLabel");
+
+        function syncThemeUI() {
+          var isDark = document.documentElement.classList.contains("dark");
+          sunIcon.style.display = isDark ? "block" : "none";
+          moonIcon.style.display = isDark ? "none" : "block";
+          themeLabel.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+        }
+
+        themeBtn.addEventListener("click", function () {
+          var isDark = document.documentElement.classList.toggle("dark");
+          try {
+            localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+          } catch (e) {}
+          syncThemeUI();
+        });
+
+        syncThemeUI();
+
+        // ==================== IMAGE COMPRESSION ====================
+        function compressImageFile(file, maxWidth, quality, callback) {
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (evt) {
+            var img = new Image();
+            img.onload = function () {
+              var currentMax = maxWidth;
+              var currentQuality = quality;
+              var out = "";
+              for (var attempt = 0; attempt < 4; attempt++) {
+                var scale = img.width > currentMax ? currentMax / img.width : 1;
+                var w = Math.max(1, Math.round(img.width * scale));
+                var h = Math.max(1, Math.round(img.height * scale));
+                var canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+                out = canvas.toDataURL("image/jpeg", currentQuality);
+                if (out.length <= 230000) break;
+                currentQuality = Math.max(0.45, currentQuality - 0.14);
+                currentMax = Math.round(currentMax * 0.78);
+              }
+              callback(out);
+            };
+            img.src = evt.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        // ==================== FIREBASE ADMIN LOADER ====================
+        function applyLoadedData(data) {
+          state.seeded = data.seeded !== false;
+          var parsedPlayers = Number(data.playersCount);
+          state.playersCount =
+            data.playersCount !== undefined &&
+            data.playersCount !== null &&
+            Number.isFinite(parsedPlayers) &&
+            parsedPlayers >= 0
+              ? Math.trunc(parsedPlayers)
+              : 42;
+          state.scheduleTypes =
+            Array.isArray(data.scheduleTypes) && data.scheduleTypes.length
+              ? data.scheduleTypes
+              : ["Turnamen", "Latihan", "Agenda 2027"];
+          state.schedules = Array.isArray(data.schedules) ? data.schedules : [];
+          state.coaches = Array.isArray(data.coaches) ? data.coaches : [];
+          state.gallery = Array.isArray(data.gallery) ? data.gallery : [];
+          state.sponsors = Array.isArray(data.sponsors) ? data.sponsors : [];
+          state.merch = Array.isArray(data.merch) ? data.merch : [];
+          state.achievements = Array.isArray(data.achievements)
+            ? data.achievements
+            : [];
+          if (Array.isArray(data.messages)) {
+            state.messages = data.messages;
+          }
+        }
+
+        function fetchAdminData() {
+          return whenFirebaseReady()
+            .then(function (fb) {
+              return fb.fetchAdminData();
+            })
+            .then(function (data) {
+              applyLoadedData(data);
+              renderScheduleTypeUI();
+              renderAdminAll();
+            });
+        }
+
+        function getAllScheduleTypes() {
+          var list = [];
+          var seen = Object.create(null);
+          var combined = (state.scheduleTypes || []).concat(
+            state.schedules.map(function (s) {
+              return s.type;
+            }),
+          );
+          combined.forEach(function (t) {
+            var clean = String(t || "").trim();
+            if (clean && !seen[clean]) {
+              seen[clean] = true;
+              list.push(clean);
+            }
+          });
+          return list.length ? list : ["Turnamen", "Latihan", "Agenda 2027"];
+        }
+
+        function renderScheduleTypeUI() {
+          var types = getAllScheduleTypes();
+
+          var admTabs = document.getElementById("adminScheduleFilterTabs");
+          if (admTabs) {
+            if (
+              state.adminScheduleFilter !== "all" &&
+              !types.includes(state.adminScheduleFilter)
+            ) {
+              state.adminScheduleFilter = "all";
+            }
+            admTabs.replaceChildren();
+            var allAdm = el(
+              "button",
+              "seg-tab" +
+                (state.adminScheduleFilter === "all" ? " active" : ""),
+              "Semua",
+            );
+            allAdm.type = "button";
+            allAdm.setAttribute("data-admin-schedule-filter", "all");
+            admTabs.appendChild(allAdm);
+
+            types.forEach(function (t) {
+              var btn = el(
+                "button",
+                "seg-tab" + (state.adminScheduleFilter === t ? " active" : ""),
+                t,
+              );
+              btn.type = "button";
+              btn.setAttribute("data-admin-schedule-filter", t);
+              admTabs.appendChild(btn);
+            });
+          }
+
+          var dl = document.getElementById("schedTypeSuggestions");
+          if (dl) {
+            dl.replaceChildren();
+            types.forEach(function (t) {
+              var opt = document.createElement("option");
+              opt.value = t;
+              dl.appendChild(opt);
+            });
+          }
+        }
+
+        document
+          .getElementById("adminScheduleFilterTabs")
+          .addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-admin-schedule-filter]");
+            if (!btn) return;
+            state.adminScheduleFilter =
+              btn.getAttribute("data-admin-schedule-filter") || "all";
+            if (
+              state.adminScheduleFilter !== "all" &&
+              !document.getElementById("editScheduleId").value
+            ) {
+              document.getElementById("schedType").value =
+                state.adminScheduleFilter;
+            }
+            renderScheduleTypeUI();
+            renderAdminSchedules();
+          });
+
+        // ==================== ADMIN AUTH, VIEWS & REAL-TIME NOTIF ====================
+        var authChecking = document.getElementById("adminAuthChecking");
+        var loginScreen = document.getElementById("adminLoginScreen");
+        var adminView = document.getElementById("adminView");
+
+        function switchAdminTab(target) {
+          document.querySelectorAll("[data-admin-tab]").forEach(function (b) {
+            b.classList.toggle(
+              "active",
+              b.getAttribute("data-admin-tab") === target,
+            );
+          });
+          document
+            .getElementById("adminTabSchedules")
+            .classList.toggle("hidden-view", target !== "schedules");
+          document
+            .getElementById("adminTabCoaches")
+            .classList.toggle("hidden-view", target !== "coaches");
+          document
+            .getElementById("adminTabGallery")
+            .classList.toggle("hidden-view", target !== "gallery");
+          document
+            .getElementById("adminTabSponsors")
+            .classList.toggle("hidden-view", target !== "sponsors");
+          document
+            .getElementById("adminTabMerch")
+            .classList.toggle("hidden-view", target !== "merch");
+          document
+            .getElementById("adminTabAchievements")
+            .classList.toggle("hidden-view", target !== "achievements");
+          document
+            .getElementById("adminTabMessages")
+            .classList.toggle("hidden-view", target !== "messages");
+          document
+            .getElementById("adminTabAdmins")
+            .classList.toggle("hidden-view", target !== "admins");
+          if (target === "messages") {
+            state.unreadMessagesCount = 0;
+            updateMessagesTabBadge();
+          } else if (target === "admins") {
+            loadAdminUsers();
+          }
+        }
+
+        function updateMessagesTabBadge() {
+          var msgTab = document.querySelector('[data-admin-tab="messages"]');
+          if (msgTab) {
+            msgTab.textContent =
+              state.unreadMessagesCount > 0
+                ? "Pesan Masuk (" + state.unreadMessagesCount + ")"
+                : "Pesan Masuk";
+          }
+          document.title =
+            state.unreadMessagesCount > 0
+              ? "(" + state.unreadMessagesCount + " Pesan Baru) Portal Admin — Ghaza Academy"
+              : BASE_PAGE_TITLE;
+        }
+
+        function syncDeviceNotifBtn() {
+          var btn = document.getElementById("enableDeviceNotifBtn");
+          if (!btn) return;
+          if (!("Notification" in window)) {
+            btn.textContent = "Notif Tidak Didukung";
+            btn.disabled = true;
+            return;
+          }
+          if (Notification.permission === "granted") {
+            btn.textContent = "Notif Perangkat Aktif";
+          } else if (Notification.permission === "denied") {
+            btn.textContent = "Notif Diblokir Browser";
+          } else {
+            btn.textContent = "Aktifkan Notif Perangkat";
+          }
+        }
+
+        function playNotifChime() {
+          try {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            var ctx = new AudioCtx();
+            var now = ctx.currentTime;
+            [660, 880].forEach(function (freq, idx) {
+              var osc = ctx.createOscillator();
+              var gain = ctx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+              gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+              gain.gain.exponentialRampToValueAtTime(
+                0.11,
+                now + idx * 0.11 + 0.02,
+              );
+              gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                now + idx * 0.11 + 0.24,
+              );
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.11);
+              osc.stop(now + idx * 0.11 + 0.26);
+            });
+          } catch (e) {}
+        }
+
+        function sendDeviceNotification(title, body, tag) {
+          if (
+            !("Notification" in window) ||
+            Notification.permission !== "granted"
+          ) {
+            return;
+          }
+          try {
+            var notif = new Notification(title, {
+              body: body,
+              icon: "/src/assets/images/ghazaacademy.png",
+              tag: tag || "ghaza-msg",
+            });
+            notif.onclick = function () {
+              try {
+                window.focus();
+              } catch (e) {}
+              switchAdminTab("messages");
+              notif.close();
+            };
+          } catch (e) {}
+        }
+
+        function handleIncomingAdminMessage(msg) {
+          if (!msg || !msg.id) return;
+          var exists = state.messages.some(function (m) {
+            return m.id === msg.id;
+          });
+          if (!exists) {
+            state.messages.unshift(msg);
+          }
+          renderAdminMessages();
+          renderAdminStats();
+
+          var msgPanel = document.getElementById("adminTabMessages");
+          if (msgPanel && msgPanel.classList.contains("hidden-view")) {
+            state.unreadMessagesCount += 1;
+            updateMessagesTabBadge();
+          }
+
+          playNotifChime();
+          showToast({
+            title: "Pesan Baru Masuk",
+            message:
+              msg.name +
+              " (" +
+              msg.topic +
+              "): " +
+              String(msg.message || "").slice(0, 72),
+            variant: "info",
+            duration: 6000,
+            actionLabel: "Lihat Pesan",
+            onAction: function () {
+              switchAdminTab("messages");
+            },
+          });
+
+          sendDeviceNotification(
+            "Pesan Baru · Ghaza Academy",
+            msg.name + " (" + msg.topic + "): " + msg.message,
+            msg.id,
+          );
+        }
+
+        function stopAdminNotificationStream() {
+          if (typeof notifUnsubscribe === "function") {
+            notifUnsubscribe();
+            notifUnsubscribe = null;
+          }
+        }
+
+        function startAdminNotificationStream() {
+          stopAdminNotificationStream();
+          whenFirebaseReady().then(function (fb) {
+            notifUnsubscribe = fb.subscribeAdminMessages(function (newMsg) {
+              handleIncomingAdminMessage(newMsg);
+            });
+          });
+        }
+
+        function showLoginScreen(errorMessage) {
+          stopAdminNotificationStream();
+          state.unreadMessagesCount = 0;
+          updateMessagesTabBadge();
+          authChecking.classList.add("hidden-view");
+          adminView.classList.add("hidden-view");
+          loginScreen.classList.remove("hidden-view");
+          var errBox = document.getElementById("loginErrorBox");
+          if (errorMessage) {
+            errBox.className = "form-feedback error show";
+            errBox.textContent = errorMessage;
+          } else {
+            errBox.className = "form-feedback error";
+            errBox.textContent = "";
+          }
+        }
+
+        function showAdminView() {
+          authChecking.classList.add("hidden-view");
+          loginScreen.classList.add("hidden-view");
+          adminView.classList.remove("hidden-view");
+          syncDeviceNotifBtn();
+          fetchAdminData()
+            .then(function () {
+              startAdminNotificationStream();
+            })
+            .catch(function (err) {
+              showAdminError(err);
+              showLoginScreen(
+                err && err.message
+                  ? err.message
+                  : "Sesi admin tidak valid. Silakan masuk kembali.",
+              );
+            });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document
+          .getElementById("enableDeviceNotifBtn")
+          .addEventListener("click", function () {
+            if (!("Notification" in window)) {
+              showToast({
+                title: "Browser Tidak Mendukung",
+                message:
+                  "Perangkat atau browser ini belum mendukung notifikasi native.",
+                variant: "danger",
+              });
+              return;
+            }
+            if (Notification.permission === "granted") {
+              sendDeviceNotification(
+                "Notifikasi Aktif · Ghaza Academy",
+                "Perangkat ini siap menerima notifikasi real-time saat ada pesan baru.",
+                "ghaza-test-notif",
+              );
+              showToast({
+                title: "Notifikasi Perangkat Aktif",
+                message: "Notifikasi uji coba dikirim ke perangkat Anda.",
+                variant: "info",
+              });
+              return;
+            }
+            if (Notification.permission === "denied") {
+              showToast({
+                title: "Izin Notifikasi Diblokir",
+                message:
+                  "Aktifkan izin notifikasi di pengaturan browser untuk situs ini.",
+                variant: "danger",
+              });
+              syncDeviceNotifBtn();
+              return;
+            }
+            Notification.requestPermission().then(function (perm) {
+              syncDeviceNotifBtn();
+              if (perm === "granted") {
+                sendDeviceNotification(
+                  "Notifikasi Perangkat Diaktifkan",
+                  "Anda akan menerima pemberitahuan saat ada pesan baru dari formulir kontak.",
+                  "ghaza-enabled-notif",
+                );
+                showToast({
+                  title: "Notifikasi Diaktifkan",
+                  message:
+                    "Pesan masuk baru akan langsung muncul di perangkat Anda.",
+                  variant: "success",
+                });
+              } else {
+                showToast({
+                  title: "Izin Belum Diberikan",
+                  message:
+                    "Notifikasi hanya akan tampil di dalam halaman admin.",
+                  variant: "info",
+                });
+              }
+            });
+          });
+
+        document
+          .getElementById("adminEmailLoginForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var btn = document.getElementById("emailAdminLoginBtn");
+            var errBox = document.getElementById("loginErrorBox");
+            var email = document.getElementById("loginEmailInput").value.trim();
+            var password = document.getElementById("loginPasswordInput").value;
+            errBox.className = "form-feedback error";
+            errBox.textContent = "";
+            btn.disabled = true;
+            btn.textContent = "Memverifikasi akun...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.signInAdminWithEmailPassword(email, password);
+              })
+              .then(function (res) {
+                state.adminEmail = res.email || "";
+                document.getElementById("loginPasswordInput").value = "";
+                showAdminView();
+                showToast({
+                  title: "Login Admin Berhasil",
+                  message: "Masuk sebagai " + (res.email || "Admin"),
+                  variant: "success",
+                });
+              })
+              .catch(function (err) {
+                errBox.className = "form-feedback error show";
+                errBox.textContent =
+                  err && err.message ? err.message : "Gagal login admin.";
+              })
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Masuk dengan Email & Password";
+              });
+          });
+
+        document
+          .getElementById("googleAdminLoginBtn")
+          .addEventListener("click", function () {
+            var btn = document.getElementById("googleAdminLoginBtn");
+            var errBox = document.getElementById("loginErrorBox");
+            errBox.className = "form-feedback error";
+            btn.disabled = true;
+            btn.textContent = "Menghubungkan ke Google...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.signInAdminWithGoogle();
+              })
+              .then(function (res) {
+                state.adminEmail = res.email || "";
+                showAdminView();
+                showToast({
+                  title: "Login Admin Berhasil",
+                  message: "Masuk sebagai " + (res.email || "Admin"),
+                  variant: "success",
+                });
+              })
+              .catch(function (err) {
+                errBox.className = "form-feedback error show";
+                errBox.textContent =
+                  err && err.message
+                    ? err.message
+                    : "Gagal login dengan Google.";
+              })
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Masuk dengan Akun Google Admin";
+              });
+          });
+
+        document
+          .getElementById("seedFirestoreBtn")
+          .addEventListener("click", function () {
+            var btn = document.getElementById("seedFirestoreBtn");
+            btn.disabled = true;
+            btn.textContent = "Menyimpan ke Firestore...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.seedDefaultAcademyData();
+              })
+              .then(function () {
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: "Data Bawaan Tersimpan",
+                  message:
+                    "Seluruh data awal akademi telah masuk ke Cloud Firestore.",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError)
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Simpan Data Bawaan ke Firestore";
+              });
+          });
+
+        document
+          .getElementById("adminLogoutBtn")
+          .addEventListener("click", function () {
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.signOutAdmin();
+              })
+              .finally(function () {
+                state.adminEmail = "";
+                state.adminUsers = [];
+                showLoginScreen("");
+                showToast({
+                  title: "Keluar Berhasil",
+                  message: "Anda telah keluar dari Portal Admin.",
+                  variant: "info",
+                });
+              });
+          });
+
+        document.querySelectorAll("[data-admin-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchAdminTab(btn.getAttribute("data-admin-tab"));
+          });
+        });
+
+        // ==================== ADMIN STATS & PLAYERS COUNT ====================
+        function renderAdminStats() {
+          document.getElementById("adminStatPlayers").textContent = String(
+            state.playersCount,
+          );
+          var pInput = document.getElementById("playersCountInput");
+          if (pInput && document.activeElement !== pInput) {
+            pInput.value = String(state.playersCount);
+          }
+          document.getElementById("adminStatMerch").textContent = String(
+            state.merch.length,
+          );
+          var activeSched = state.schedules.filter(function (s) {
+            return s.status !== "Selesai";
+          }).length;
+          document.getElementById("adminStatSchedules").textContent =
+            String(activeSched);
+          document.getElementById("adminStatMessages").textContent = String(
+            state.messages.length,
+          );
+        }
+
+        var playersSaveTimer = null;
+        var playersSaveChain = Promise.resolve();
+        var lastPersistedPlayers = null;
+
+        function commitPlayersCount(targetCount) {
+          var clamped = Math.max(
+            0,
+            Math.min(9999, Math.trunc(Number(targetCount) || 0)),
+          );
+          if (lastPersistedPlayers === null) {
+            lastPersistedPlayers = state.playersCount;
+          }
+          state.playersCount = clamped;
+          renderAdminStats();
+          if (playersSaveTimer) {
+            clearTimeout(playersSaveTimer);
+          }
+          playersSaveTimer = setTimeout(function () {
+            var countToSave = state.playersCount;
+            playersSaveChain = playersSaveChain
+              .then(function () {
+                return whenFirebaseReady();
+              })
+              .then(function (fb) {
+                return fb.updatePlayersCount(countToSave);
+              })
+              .then(function (d) {
+                lastPersistedPlayers = d.playersCount;
+                state.playersCount = d.playersCount;
+                renderAdminStats();
+                showToast({
+                  title: "Statistik Diperbarui",
+                  message:
+                    "Jumlah pemain aktif kini " + d.playersCount + " atlet.",
+                  variant: "success",
+                });
+              })
+              .catch(function (err) {
+                if (lastPersistedPlayers !== null) {
+                  state.playersCount = lastPersistedPlayers;
+                  renderAdminStats();
+                }
+                showAdminError(err);
+              });
+          }, 260);
+        }
+
+        document
+          .getElementById("incPlayerBtn")
+          .addEventListener("click", function () {
+            if (lastPersistedPlayers === null)
+              lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(state.playersCount + 1);
+          });
+
+        document
+          .getElementById("decPlayerBtn")
+          .addEventListener("click", function () {
+            if (lastPersistedPlayers === null)
+              lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(Math.max(0, state.playersCount - 1));
+          });
+
+        document
+          .getElementById("playersCountInput")
+          .addEventListener("change", function (e) {
+            var raw = Number(e.target.value);
+            if (!Number.isFinite(raw) || raw < 0 || raw > 9999) {
+              e.target.value = String(state.playersCount);
+              showAdminError(
+                new Error("Jumlah pemain harus antara 0 sampai 9999."),
+              );
+              return;
+            }
+            if (lastPersistedPlayers === null)
+              lastPersistedPlayers = state.playersCount;
+            commitPlayersCount(Math.trunc(raw));
+          });
+
+        // ==================== SCHEDULES CRUD ====================
+        function getFilteredAdminSchedules() {
+          return state.schedules.filter(function (s) {
+            return (
+              state.adminScheduleFilter === "all" ||
+              s.type === state.adminScheduleFilter
+            );
+          });
+        }
+
+        function syncSchedSelectionUI() {
+          var existingMap = Object.create(null);
+          state.schedules.forEach(function (s) {
+            existingMap[s.id] = true;
+          });
+          state.selectedScheduleIds = state.selectedScheduleIds.filter(
+            function (id) {
+              return Boolean(existingMap[id]);
+            },
+          );
+
+          var count = state.selectedScheduleIds.length;
+          var bulkBar = document.getElementById("schedBulkBar");
+          var countEl = document.getElementById("schedSelectedCount");
+          if (bulkBar && countEl) {
+            bulkBar.classList.toggle("hidden-view", count === 0);
+            countEl.textContent = count + " jadwal dipilih";
+          }
+
+          var selectAll = document.getElementById("selectAllSchedCheckbox");
+          if (selectAll) {
+            var visible = getFilteredAdminSchedules();
+            if (!visible.length) {
+              selectAll.checked = false;
+              selectAll.indeterminate = false;
+            } else {
+              var visSelected = visible.filter(function (s) {
+                return state.selectedScheduleIds.indexOf(s.id) !== -1;
+              }).length;
+              selectAll.checked = visSelected === visible.length;
+              selectAll.indeterminate =
+                visSelected > 0 && visSelected < visible.length;
+            }
+          }
+        }
+
+        function renderAdminSchedules() {
+          var tbody = document.getElementById("adminScheduleBody");
+          tbody.replaceChildren();
+          var filtered = getFilteredAdminSchedules();
+
+          if (!filtered.length) {
+            var tr = el("tr");
+            var td = el(
+              "td",
+              null,
+              "Belum ada jadwal pada tab ini. Tambahkan lewat formulir di samping.",
+            );
+            td.colSpan = 6;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            syncSchedSelectionUI();
+            return;
+          }
+          filtered.forEach(function (s) {
+            var isChecked = state.selectedScheduleIds.indexOf(s.id) !== -1;
+            var tr = el("tr", isChecked ? "row-selected" : "");
+
+            var tdCheck = el("td", "col-check");
+            var cb = el("input", "table-checkbox sched-row-check");
+            cb.type = "checkbox";
+            cb.checked = isChecked;
+            cb.setAttribute("data-id", s.id);
+            cb.setAttribute("aria-label", "Pilih jadwal " + s.title);
+            tdCheck.appendChild(cb);
+            tr.appendChild(tdCheck);
+
+            var tdDate = el("td", "tabular", s.date);
+            tdDate.style.fontSize = "0.84rem";
+            tr.appendChild(tdDate);
+
+            var tdTitle = el("td");
+            tdTitle.appendChild(el("strong", null, s.title));
+            tdTitle.appendChild(
+              el("div", "meta-inline", s.type + " · " + s.venue),
+            );
+            tr.appendChild(tdTitle);
+
+            tr.appendChild(el("td", null, s.category));
+
+            var tdStatus = el("td");
+            tdStatus.appendChild(
+              el("span", "status-text " + statusClass(s.status), s.status),
+            );
+            tr.appendChild(tdStatus);
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-sched-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", s.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-sched-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", s.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+          syncSchedSelectionUI();
+        }
+
+        document
+          .getElementById("selectAllSchedCheckbox")
+          .addEventListener("change", function (e) {
+            var checked = Boolean(e.target.checked);
+            var visible = getFilteredAdminSchedules();
+            if (checked) {
+              visible.forEach(function (s) {
+                if (state.selectedScheduleIds.indexOf(s.id) === -1) {
+                  state.selectedScheduleIds.push(s.id);
+                }
+              });
+            } else {
+              var visibleIds = visible.map(function (s) {
+                return s.id;
+              });
+              state.selectedScheduleIds = state.selectedScheduleIds.filter(
+                function (id) {
+                  return visibleIds.indexOf(id) === -1;
+                },
+              );
+            }
+            renderAdminSchedules();
+          });
+
+        document
+          .getElementById("clearSchedSelectionBtn")
+          .addEventListener("click", function () {
+            state.selectedScheduleIds = [];
+            renderAdminSchedules();
+          });
+
+        document
+          .getElementById("bulkDeleteSchedBtn")
+          .addEventListener("click", function () {
+            var ids = state.selectedScheduleIds.slice();
+            if (!ids.length) return;
+            confirmAction({
+              title: "Hapus " + ids.length + " Jadwal Terpilih?",
+              message:
+                "Sebanyak " +
+                ids.length +
+                " jadwal yang dipilih akan dihapus permanen dari database.",
+              confirmLabel: "Hapus " + ids.length + " Jadwal",
+            }).then(function (ok) {
+              if (!ok) return;
+              var bulkBtn = document.getElementById("bulkDeleteSchedBtn");
+              if (bulkBtn) {
+                bulkBtn.disabled = true;
+                bulkBtn.textContent = "Menghapus...";
+              }
+              whenFirebaseReady()
+                .then(function (fb) {
+                  return fb.bulkDeleteSchedules(ids);
+                })
+                .then(function (res) {
+                  state.selectedScheduleIds = [];
+                  return fetchAdminData().then(function () {
+                    showToast({
+                      title: "Jadwal Terhapus",
+                      message:
+                        (res.deletedCount || ids.length) +
+                        " jadwal berhasil dihapus.",
+                      variant: "success",
+                    });
+                  });
+                })
+                .catch(showAdminError)
+                .finally(function () {
+                  if (bulkBtn) {
+                    bulkBtn.disabled = false;
+                    bulkBtn.textContent = "Hapus Terpilih";
+                  }
+                });
+            });
+          });
+
+        document
+          .getElementById("addSchedTypeBtn")
+          .addEventListener("click", function () {
+            var inp = document.getElementById("newSchedTypeInput");
+            var raw = inp.value.trim();
+            if (raw.length < 2) {
+              showAdminError(
+                new Error("Nama jenis tab jadwal minimal 2 karakter."),
+              );
+              return;
+            }
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.addScheduleType(raw);
+              })
+              .then(function (res) {
+                inp.value = "";
+                if (Array.isArray(res.scheduleTypes)) {
+                  state.scheduleTypes = res.scheduleTypes;
+                }
+                state.adminScheduleFilter = res.type || raw;
+                if (!document.getElementById("editScheduleId").value) {
+                  document.getElementById("schedType").value =
+                    state.adminScheduleFilter;
+                }
+                renderScheduleTypeUI();
+                renderAdminSchedules();
+                showToast({
+                  title: "Tab Jadwal Ditambahkan",
+                  message: 'Tab "' + (res.type || raw) + '" kini tersedia.',
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        function resetScheduleForm() {
+          document.getElementById("adminScheduleForm").reset();
+          document.getElementById("editScheduleId").value = "";
+          document.getElementById("schedType").value =
+            state.adminScheduleFilter && state.adminScheduleFilter !== "all"
+              ? state.adminScheduleFilter
+              : "Turnamen";
+          document.getElementById("schedCategory").value = "KU-14";
+          document.getElementById("scheduleFormTitle").textContent =
+            "Tambah Jadwal Baru";
+          document
+            .getElementById("cancelScheduleEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelScheduleEditBtn")
+          .addEventListener("click", resetScheduleForm);
+
+        document
+          .getElementById("adminScheduleForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editScheduleId").value;
+            var payload = {
+              date: document.getElementById("schedDate").value.trim(),
+              title: document.getElementById("schedTitle").value.trim(),
+              type: document.getElementById("schedType").value.trim(),
+              venue: document.getElementById("schedVenue").value.trim(),
+              category: document.getElementById("schedCategory").value.trim(),
+              status: document.getElementById("schedStatus").value,
+            };
+
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveSchedule(editId || null, payload);
+              })
+              .then(function () {
+                resetScheduleForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Jadwal Disimpan"
+                    : "Jadwal Baru Ditambahkan",
+                  message: payload.title + " (" + payload.date + ")",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminScheduleBody")
+          .addEventListener("change", function (e) {
+            var cb = e.target.closest(".sched-row-check");
+            if (!cb) return;
+            var id = cb.getAttribute("data-id");
+            var idx = state.selectedScheduleIds.indexOf(id);
+            if (cb.checked && idx === -1) {
+              state.selectedScheduleIds.push(id);
+            } else if (!cb.checked && idx !== -1) {
+              state.selectedScheduleIds.splice(idx, 1);
+            }
+            var row = cb.closest("tr");
+            if (row) row.classList.toggle("row-selected", cb.checked);
+            syncSchedSelectionUI();
+          });
+
+        document
+          .getElementById("adminScheduleBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-sched-btn");
+            var delBtn = e.target.closest(".del-sched-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.schedules.find(function (s) {
+                return s.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editScheduleId").value = item.id;
+              document.getElementById("schedDate").value = item.date;
+              document.getElementById("schedTitle").value = item.title;
+              document.getElementById("schedType").value = item.type;
+              document.getElementById("schedVenue").value = item.venue;
+              document.getElementById("schedCategory").value = item.category;
+              document.getElementById("schedStatus").value = item.status;
+              document.getElementById("scheduleFormTitle").textContent =
+                "Edit Jadwal";
+              document
+                .getElementById("cancelScheduleEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.schedules.find(function (s) {
+                return s.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Jadwal?",
+                message:
+                  'Jadwal "' +
+                  (targetItem ? targetItem.title : delId) +
+                  '" akan dihapus permanen.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteSchedule(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Jadwal Terhapus",
+                      message:
+                        (targetItem ? targetItem.title : "Jadwal") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        // ==================== MERCHANDISE CRUD ====================
+        function syncMerchPhotoPreview(src) {
+          var safe = sanitizeSafeImageSrc(src);
+          var wrap = document.getElementById("merchPhotoPreviewWrap");
+          var img = document.getElementById("merchPhotoPreview");
+          document.getElementById("merchPhotoData").value = safe;
+          if (safe) {
+            img.src = safe;
+            wrap.classList.remove("hidden-view");
+          } else {
+            img.removeAttribute("src");
+            wrap.classList.add("hidden-view");
+          }
+        }
+
+        document
+          .getElementById("merchPhotoFile")
+          .addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 700, 0.84, function (dataUrl) {
+              document.getElementById("merchPhotoUrl").value = "";
+              syncMerchPhotoPreview(dataUrl);
+            });
+          });
+
+        document
+          .getElementById("merchPhotoUrl")
+          .addEventListener("input", function (e) {
+            syncMerchPhotoPreview(e.target.value.trim());
+          });
+
+        document
+          .getElementById("clearMerchPhotoBtn")
+          .addEventListener("click", function () {
+            document.getElementById("merchPhotoFile").value = "";
+            document.getElementById("merchPhotoUrl").value = "";
+            syncMerchPhotoPreview("");
+          });
+
+        function renderAdminMerch() {
+          var tbody = document.getElementById("adminMerchBody");
+          tbody.replaceChildren();
+          if (!state.merch.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada produk di katalog.");
+            td.colSpan = 6;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.merch.forEach(function (m) {
+            var tr = el("tr");
+
+            var tdThumb = el("td");
+            var safeImg = sanitizeSafeImageSrc(m.image);
+            var displaySrc =
+              safeImg ||
+              (m.visual === "home-jersey"
+                ? "/src/assets/images/merch_home_jersey_1796640561348.jpg"
+                : m.visual === "away-kit"
+                  ? "/src/assets/images/merch_training_kit_1796640561734.jpg"
+                  : "");
+            if (displaySrc) {
+              var img = el("img", "table-thumb");
+              img.src = displaySrc;
+              img.alt = m.name;
+              img.setAttribute("referrerpolicy", "no-referrer");
+              img.onerror = function () {
+                var box = el("div", "table-thumb");
+                box.style.display = "grid";
+                box.style.placeItems = "center";
+                box.appendChild(createShieldSvgFallback(m.visual));
+                tdThumb.replaceChildren(box);
+              };
+              tdThumb.appendChild(img);
+            } else {
+              var box = el("div", "table-thumb");
+              box.style.display = "grid";
+              box.style.placeItems = "center";
+              box.appendChild(createShieldSvgFallback(m.visual));
+              tdThumb.appendChild(box);
+            }
+            tr.appendChild(tdThumb);
+
+            var tdName = el("td");
+            tdName.appendChild(el("strong", null, m.name));
+            tdName.appendChild(
+              el("div", "meta-inline", "Ukuran: " + (m.sizes || []).join(", ")),
+            );
+            tr.appendChild(tdName);
+
+            tr.appendChild(el("td", null, m.category));
+            tr.appendChild(el("td", "tabular", formatRupiah(m.price)));
+            tr.appendChild(el("td", "tabular", String(Number(m.stock))));
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-merch-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", m.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-merch-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", m.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function resetMerchForm() {
+          document.getElementById("adminMerchForm").reset();
+          document.getElementById("editMerchId").value = "";
+          document.getElementById("merchSizes").value = "S, M, L, XL";
+          document.getElementById("merchPhotoFile").value = "";
+          document.getElementById("merchPhotoUrl").value = "";
+          syncMerchPhotoPreview("");
+          document.getElementById("merchFormTitle").textContent =
+            "Tambah Produk Store";
+          document
+            .getElementById("cancelMerchEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelMerchEditBtn")
+          .addEventListener("click", resetMerchForm);
+
+        document
+          .getElementById("adminMerchForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editMerchId").value;
+            var sizesArr = document
+              .getElementById("merchSizes")
+              .value.split(",")
+              .map(function (s) {
+                return s.trim();
+              })
+              .filter(Boolean);
+            var dataImg = sanitizeSafeImageSrc(
+              document.getElementById("merchPhotoData").value.trim(),
+            );
+            var urlImg = sanitizeSafeImageSrc(
+              document.getElementById("merchPhotoUrl").value.trim(),
+            );
+
+            var payload = {
+              name: document.getElementById("merchName").value.trim(),
+              category: document.getElementById("merchCategory").value,
+              price: Number(document.getElementById("merchPrice").value) || 0,
+              stock: Number(document.getElementById("merchStock").value) || 0,
+              sizes: sizesArr.length ? sizesArr : ["All Size"],
+              visual: document.getElementById("merchVisual").value,
+              image: dataImg || urlImg || "",
+            };
+
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveMerch(editId || null, payload);
+              })
+              .then(function () {
+                resetMerchForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Produk Disimpan"
+                    : "Produk Baru Ditambahkan",
+                  message:
+                    payload.name + " (" + formatRupiah(payload.price) + ")",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminMerchBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-merch-btn");
+            var delBtn = e.target.closest(".del-merch-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.merch.find(function (m) {
+                return m.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editMerchId").value = item.id;
+              document.getElementById("merchName").value = item.name;
+              document.getElementById("merchCategory").value = item.category;
+              document.getElementById("merchPrice").value = item.price;
+              document.getElementById("merchStock").value = item.stock;
+              document.getElementById("merchSizes").value = (
+                item.sizes || []
+              ).join(", ");
+              document.getElementById("merchVisual").value =
+                item.visual || "svg-socks";
+              document.getElementById("merchPhotoFile").value = "";
+              document.getElementById("merchPhotoUrl").value =
+                item.image && item.image.indexOf("data:") !== 0
+                  ? item.image
+                  : "";
+              syncMerchPhotoPreview(item.image || "");
+              document.getElementById("merchFormTitle").textContent =
+                "Edit Produk";
+              document
+                .getElementById("cancelMerchEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.merch.find(function (m) {
+                return m.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Produk Merchandise?",
+                message:
+                  'Produk "' +
+                  (targetItem ? targetItem.name : delId) +
+                  '" akan dihapus dari katalog store.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteMerch(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Produk Terhapus",
+                      message:
+                        (targetItem ? targetItem.name : "Produk") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        // ==================== COACHES CRUD ====================
+        function syncCoachPhotoPreview(src) {
+          var safe = sanitizeSafeImageSrc(src);
+          var wrap = document.getElementById("coachPhotoPreviewWrap");
+          var img = document.getElementById("coachPhotoPreview");
+          document.getElementById("coachPhotoData").value = safe;
+          if (safe) {
+            img.src = safe;
+            wrap.classList.remove("hidden-view");
+          } else {
+            img.removeAttribute("src");
+            wrap.classList.add("hidden-view");
+          }
+        }
+
+        document
+          .getElementById("coachPhotoFile")
+          .addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 360, 0.84, function (dataUrl) {
+              syncCoachPhotoPreview(dataUrl);
+            });
+          });
+
+        document
+          .getElementById("clearCoachPhotoBtn")
+          .addEventListener("click", function () {
+            document.getElementById("coachPhotoFile").value = "";
+            syncCoachPhotoPreview("");
+          });
+
+        function renderAdminCoaches() {
+          var tbody = document.getElementById("adminCoachesBody");
+          tbody.replaceChildren();
+          if (!state.coaches.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada pelatih terdaftar.");
+            td.colSpan = 4;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.coaches.forEach(function (c) {
+            var tr = el("tr");
+            var tdThumb = el("td");
+            var safePhoto = sanitizeSafeImageSrc(c.photo);
+            if (safePhoto) {
+              var img = el("img", "table-thumb");
+              img.src = safePhoto;
+              img.alt = c.name;
+              tdThumb.appendChild(img);
+            } else {
+              var mono = el("div", "coach-monogram", getInitials(c.name));
+              mono.style.width = "48px";
+              mono.style.height = "48px";
+              mono.style.fontSize = "1.1rem";
+              tdThumb.appendChild(mono);
+            }
+            tr.appendChild(tdThumb);
+
+            var tdInfo = el("td");
+            tdInfo.appendChild(el("strong", null, c.name));
+            tdInfo.appendChild(el("div", "meta-inline", c.role));
+            tr.appendChild(tdInfo);
+
+            var tdBio = el("td", null, c.bio);
+            tdBio.style.maxWidth = "300px";
+            tdBio.style.fontSize = "0.86rem";
+            tdBio.style.color = "var(--text-secondary)";
+            tr.appendChild(tdBio);
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-coach-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", c.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-coach-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", c.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function resetCoachForm() {
+          document.getElementById("adminCoachForm").reset();
+          document.getElementById("editCoachId").value = "";
+          syncCoachPhotoPreview("");
+          document.getElementById("coachFormTitle").textContent =
+            "Tambah Pelatih / Official";
+          document
+            .getElementById("cancelCoachEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelCoachEditBtn")
+          .addEventListener("click", resetCoachForm);
+
+        document
+          .getElementById("adminCoachForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editCoachId").value;
+            var payload = {
+              name: document.getElementById("coachName").value.trim(),
+              role: document.getElementById("coachRole").value.trim(),
+              bio: document.getElementById("coachBio").value.trim(),
+              photo: document.getElementById("coachPhotoData").value || "",
+            };
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveCoach(editId || null, payload);
+              })
+              .then(function () {
+                resetCoachForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Pelatih Disimpan"
+                    : "Pelatih Baru Ditambahkan",
+                  message: payload.name + " · " + payload.role,
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminCoachesBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-coach-btn");
+            var delBtn = e.target.closest(".del-coach-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.coaches.find(function (c) {
+                return c.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editCoachId").value = item.id;
+              document.getElementById("coachName").value = item.name;
+              document.getElementById("coachRole").value = item.role;
+              document.getElementById("coachBio").value = item.bio;
+              syncCoachPhotoPreview(item.photo || "");
+              document.getElementById("coachFormTitle").textContent =
+                "Edit Data Pelatih";
+              document
+                .getElementById("cancelCoachEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.coaches.find(function (c) {
+                return c.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Data Pelatih?",
+                message:
+                  'Data pelatih "' +
+                  (targetItem ? targetItem.name : delId) +
+                  '" akan dihapus dari daftar official.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteCoach(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Pelatih Terhapus",
+                      message:
+                        (targetItem ? targetItem.name : "Data pelatih") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        // ==================== GALLERY CRUD (COVER + SUBFOTOS) ====================
+        function syncGalleryPhotoPreview(src) {
+          var safe = sanitizeSafeImageSrc(src);
+          var wrap = document.getElementById("galleryPhotoPreviewWrap");
+          var img = document.getElementById("galleryPhotoPreview");
+          document.getElementById("galleryPhotoData").value = safe;
+          if (safe) {
+            img.src = safe;
+            wrap.classList.remove("hidden-view");
+          } else {
+            img.removeAttribute("src");
+            wrap.classList.add("hidden-view");
+          }
+        }
+
+        function renderGallerySubphotosEditor() {
+          var listBox = document.getElementById("gallerySubphotosList");
+          listBox.replaceChildren();
+          state.gallerySubphotos.forEach(function (sp, idx) {
+            var card = el("div", "subphoto-admin-item");
+            var im = el("img");
+            im.src = sp.url;
+            im.alt = sp.caption || "Subfoto " + (idx + 1);
+            im.setAttribute("referrerpolicy", "no-referrer");
+            card.appendChild(im);
+
+            var rm = el("button", "subphoto-remove-btn", "\u00D7");
+            rm.type = "button";
+            rm.setAttribute("data-sub-idx", String(idx));
+            rm.setAttribute("aria-label", "Hapus subfoto");
+            card.appendChild(rm);
+
+            card.appendChild(
+              el(
+                "div",
+                "subphoto-admin-cap",
+                sp.caption || "Subfoto #" + (idx + 1),
+              ),
+            );
+            listBox.appendChild(card);
+          });
+        }
+
+        document
+          .getElementById("galleryPhotoFile")
+          .addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 900, 0.82, function (dataUrl) {
+              document.getElementById("galleryPhotoUrl").value = "";
+              syncGalleryPhotoPreview(dataUrl);
+            });
+          });
+
+        document
+          .getElementById("galleryPhotoUrl")
+          .addEventListener("input", function (e) {
+            var val = e.target.value.trim();
+            if (val) {
+              syncGalleryPhotoPreview(val);
+            }
+          });
+
+        document
+          .getElementById("clearGalleryPhotoBtn")
+          .addEventListener("click", function () {
+            document.getElementById("galleryPhotoFile").value = "";
+            document.getElementById("galleryPhotoUrl").value = "";
+            syncGalleryPhotoPreview("");
+          });
+
+        document
+          .getElementById("gallerySubphotosFile")
+          .addEventListener("change", function (e) {
+            var files = Array.prototype.slice.call(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(function (file) {
+              if (state.gallerySubphotos.length >= 8) return;
+              compressImageFile(file, 640, 0.72, function (dataUrl) {
+                if (state.gallerySubphotos.length >= 8) return;
+                var baseName = String(file.name || "")
+                  .replace(/\.[^.]+$/, "")
+                  .slice(0, 80);
+                state.gallerySubphotos.push({
+                  url: dataUrl,
+                  caption: baseName,
+                });
+                renderGallerySubphotosEditor();
+              });
+            });
+            e.target.value = "";
+          });
+
+        document
+          .getElementById("addGallerySubUrlBtn")
+          .addEventListener("click", function () {
+            var urlInput = document.getElementById("gallerySubUrlInput");
+            var capInput = document.getElementById("gallerySubCaptionInput");
+            var safe = sanitizeSafeImageSrc(urlInput.value.trim());
+            if (!safe) {
+              showAdminError(
+                new Error(
+                  "Masukkan URL gambar subfoto yang valid (https:// atau /src/assets/...).",
+                ),
+              );
+              return;
+            }
+            if (state.gallerySubphotos.length >= 8) {
+              showAdminError(new Error("Maksimal 8 subfoto per album."));
+              return;
+            }
+            state.gallerySubphotos.push({
+              url: safe,
+              caption: capInput.value.trim().slice(0, 120),
+            });
+            urlInput.value = "";
+            capInput.value = "";
+            renderGallerySubphotosEditor();
+          });
+
+        document
+          .getElementById("gallerySubphotosList")
+          .addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-sub-idx]");
+            if (!btn) return;
+            var idx = Number(btn.getAttribute("data-sub-idx"));
+            if (!Number.isNaN(idx)) {
+              state.gallerySubphotos.splice(idx, 1);
+              renderGallerySubphotosEditor();
+            }
+          });
+
+        function renderAdminGallery() {
+          var tbody = document.getElementById("adminGalleryBody");
+          tbody.replaceChildren();
+          if (!state.gallery.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada album galeri.");
+            td.colSpan = 3;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.gallery.forEach(function (g) {
+            var tr = el("tr");
+            var tdThumb = el("td");
+            var safeImg = sanitizeSafeImageSrc(g.image);
+            if (safeImg) {
+              var img = el("img", "table-thumb");
+              img.src = safeImg;
+              img.alt = g.title;
+              img.setAttribute("referrerpolicy", "no-referrer");
+              tdThumb.appendChild(img);
+            } else {
+              var badge = el("div", "coach-monogram", "4-0");
+              badge.style.width = "48px";
+              badge.style.height = "48px";
+              badge.style.fontSize = "0.78rem";
+              tdThumb.appendChild(badge);
+            }
+            tr.appendChild(tdThumb);
+
+            var tdInfo = el("td");
+            tdInfo.appendChild(el("strong", null, g.title));
+            var subCount = Array.isArray(g.subphotos) ? g.subphotos.length : 0;
+            tdInfo.appendChild(
+              el(
+                "div",
+                "meta-inline",
+                g.meta +
+                  (subCount > 0
+                    ? " · Cover + " + subCount + " subfoto"
+                    : " · Cover saja"),
+              ),
+            );
+            tr.appendChild(tdInfo);
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-gal-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", g.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-gal-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", g.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function resetGalleryForm() {
+          document.getElementById("adminGalleryForm").reset();
+          document.getElementById("editGalleryId").value = "";
+          state.gallerySubphotos = [];
+          syncGalleryPhotoPreview("");
+          renderGallerySubphotosEditor();
+          document.getElementById("galleryFormTitle").textContent =
+            "Tambah Album Galeri";
+          document
+            .getElementById("cancelGalleryEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelGalleryEditBtn")
+          .addEventListener("click", resetGalleryForm);
+
+        document
+          .getElementById("adminGalleryForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editGalleryId").value;
+            var urlVal = sanitizeSafeImageSrc(
+              document.getElementById("galleryPhotoUrl").value.trim(),
+            );
+            var dataVal = sanitizeSafeImageSrc(
+              document.getElementById("galleryPhotoData").value.trim(),
+            );
+            var finalImage = dataVal || urlVal || "";
+
+            var payload = {
+              title: document.getElementById("galleryTitle").value.trim(),
+              meta: document.getElementById("galleryMeta").value.trim(),
+              image: finalImage,
+              subphotos: state.gallerySubphotos.slice(),
+            };
+
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveGallery(editId || null, payload);
+              })
+              .then(function () {
+                resetGalleryForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Galeri Disimpan"
+                    : "Album Galeri Ditambahkan",
+                  message: payload.title,
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminGalleryBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-gal-btn");
+            var delBtn = e.target.closest(".del-gal-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.gallery.find(function (g) {
+                return g.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editGalleryId").value = item.id;
+              document.getElementById("galleryTitle").value = item.title;
+              document.getElementById("galleryMeta").value = item.meta;
+              document.getElementById("galleryPhotoUrl").value =
+                item.image && item.image.indexOf("data:") !== 0
+                  ? item.image
+                  : "";
+              syncGalleryPhotoPreview(item.image || "");
+              state.gallerySubphotos = Array.isArray(item.subphotos)
+                ? item.subphotos.map(function (sp) {
+                    return { url: sp.url, caption: sp.caption || "" };
+                  })
+                : [];
+              renderGallerySubphotosEditor();
+              document.getElementById("galleryFormTitle").textContent =
+                "Edit Album Galeri";
+              document
+                .getElementById("cancelGalleryEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.gallery.find(function (g) {
+                return g.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Album Galeri?",
+                message:
+                  'Album "' +
+                  (targetItem ? targetItem.title : delId) +
+                  '" beserta subfotonya akan dihapus.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteGallery(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Album Terhapus",
+                      message:
+                        (targetItem ? targetItem.title : "Album galeri") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        // ==================== SPONSORS CRUD ====================
+        function syncSponsorLogoPreview(src) {
+          var safe = sanitizeSafeImageSrc(src);
+          var wrap = document.getElementById("sponsorLogoPreviewWrap");
+          var img = document.getElementById("sponsorLogoPreview");
+          document.getElementById("sponsorLogoData").value = safe;
+          if (safe) {
+            img.src = safe;
+            wrap.classList.remove("hidden-view");
+          } else {
+            img.removeAttribute("src");
+            wrap.classList.add("hidden-view");
+          }
+        }
+
+        document
+          .getElementById("sponsorLogoFile")
+          .addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 320, 0.85, function (dataUrl) {
+              document.getElementById("sponsorLogoUrl").value = "";
+              syncSponsorLogoPreview(dataUrl);
+            });
+          });
+
+        document
+          .getElementById("sponsorLogoUrl")
+          .addEventListener("input", function (e) {
+            var val = e.target.value.trim();
+            if (val) {
+              syncSponsorLogoPreview(val);
+            }
+          });
+
+        document
+          .getElementById("clearSponsorLogoBtn")
+          .addEventListener("click", function () {
+            document.getElementById("sponsorLogoFile").value = "";
+            document.getElementById("sponsorLogoUrl").value = "";
+            syncSponsorLogoPreview("");
+          });
+
+        function renderAdminSponsors() {
+          var tbody = document.getElementById("adminSponsorsBody");
+          if (!tbody) return;
+          tbody.replaceChildren();
+          if (!state.sponsors.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada sponsor terdaftar.");
+            td.colSpan = 4;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.sponsors.forEach(function (sp) {
+            var tr = el("tr");
+            var tdThumb = el("td");
+            var safeLogo = sanitizeSafeImageSrc(sp.logo);
+            if (safeLogo) {
+              var img = el("img", "table-thumb");
+              img.src = safeLogo;
+              img.alt = sp.name;
+              img.setAttribute("referrerpolicy", "no-referrer");
+              tdThumb.appendChild(img);
+            } else {
+              var mono = el("div", "coach-monogram", getInitials(sp.name));
+              mono.style.width = "48px";
+              mono.style.height = "48px";
+              mono.style.fontSize = "1rem";
+              tdThumb.appendChild(mono);
+            }
+            tr.appendChild(tdThumb);
+
+            var tdInfo = el("td");
+            tdInfo.appendChild(el("strong", null, sp.name));
+            tdInfo.appendChild(el("div", "meta-inline", sp.tier));
+            tr.appendChild(tdInfo);
+
+            var tdDesc = el("td", null, sp.description);
+            tdDesc.style.maxWidth = "280px";
+            tdDesc.style.fontSize = "0.86rem";
+            tdDesc.style.color = "var(--text-secondary)";
+            tr.appendChild(tdDesc);
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-spn-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", sp.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-spn-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", sp.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function resetSponsorForm() {
+          document.getElementById("adminSponsorForm").reset();
+          document.getElementById("editSponsorId").value = "";
+          syncSponsorLogoPreview("");
+          document.getElementById("sponsorFormTitle").textContent =
+            "Tambah Sponsor / Mitra";
+          document
+            .getElementById("cancelSponsorEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelSponsorEditBtn")
+          .addEventListener("click", resetSponsorForm);
+
+        document
+          .getElementById("adminSponsorForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editSponsorId").value;
+            var urlVal = sanitizeSafeImageSrc(
+              document.getElementById("sponsorLogoUrl").value.trim(),
+            );
+            var dataVal = sanitizeSafeImageSrc(
+              document.getElementById("sponsorLogoData").value.trim(),
+            );
+            var payload = {
+              name: document.getElementById("sponsorName").value.trim(),
+              tier: document.getElementById("sponsorTier").value,
+              description: document.getElementById("sponsorDesc").value.trim(),
+              logo: dataVal || urlVal || "",
+              website: document.getElementById("sponsorWebsite").value.trim(),
+            };
+
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveSponsor(editId || null, payload);
+              })
+              .then(function () {
+                resetSponsorForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Sponsor Disimpan"
+                    : "Sponsor Baru Ditambahkan",
+                  message: payload.name + " (" + payload.tier + ")",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminSponsorsBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-spn-btn");
+            var delBtn = e.target.closest(".del-spn-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.sponsors.find(function (s) {
+                return s.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editSponsorId").value = item.id;
+              document.getElementById("sponsorName").value = item.name;
+              document.getElementById("sponsorTier").value = item.tier;
+              document.getElementById("sponsorDesc").value = item.description;
+              document.getElementById("sponsorWebsite").value =
+                item.website || "";
+              document.getElementById("sponsorLogoUrl").value =
+                item.logo && item.logo.indexOf("data:") !== 0 ? item.logo : "";
+              syncSponsorLogoPreview(item.logo || "");
+              document.getElementById("sponsorFormTitle").textContent =
+                "Edit Data Sponsor";
+              document
+                .getElementById("cancelSponsorEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.sponsors.find(function (s) {
+                return s.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Sponsor / Mitra?",
+                message:
+                  'Mitra "' +
+                  (targetItem ? targetItem.name : delId) +
+                  '" akan dihapus dari daftar sponsor resmi.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteSponsor(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Sponsor Terhapus",
+                      message:
+                        (targetItem ? targetItem.name : "Sponsor") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        // ==================== MESSAGES CRUD ====================
+        function renderAdminMessages() {
+          var tbody = document.getElementById("adminMessagesBody");
+          tbody.replaceChildren();
+          if (!state.messages.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada pesan masuk.");
+            td.colSpan = 6;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.messages.forEach(function (msg) {
+            var tr = el("tr");
+            var tdTime = el("td", "tabular", msg.createdAt);
+            tdTime.style.fontSize = "0.82rem";
+            tdTime.style.whiteSpace = "nowrap";
+            tr.appendChild(tdTime);
+
+            var tdName = el("td");
+            tdName.appendChild(el("strong", null, msg.name));
+            tr.appendChild(tdName);
+
+            var tdContact = el("td", "tabular", msg.contact);
+            tdContact.style.fontSize = "0.86rem";
+            tr.appendChild(tdContact);
+
+            tr.appendChild(el("td", null, msg.topic));
+
+            var tdMsg = el("td", null, msg.message);
+            tdMsg.style.maxWidth = "320px";
+            tr.appendChild(tdMsg);
+
+            var tdAct = el("td");
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-msg-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", msg.id);
+            tdAct.appendChild(delBtn);
+            tr.appendChild(tdAct);
+
+            tbody.appendChild(tr);
+          });
+        }
+
+        document
+          .getElementById("adminMessagesBody")
+          .addEventListener("click", function (e) {
+            var delBtn = e.target.closest(".del-msg-btn");
+            if (!delBtn) return;
+            var id = delBtn.getAttribute("data-id");
+            var targetMsg = state.messages.find(function (m) {
+              return m.id === id;
+            });
+            confirmAction({
+              title: "Hapus Pesan Masuk?",
+              message:
+                "Pesan dari " +
+                (targetMsg ? targetMsg.name : "pengirim ini") +
+                " akan dihapus permanen.",
+              confirmLabel: "Ya, Hapus",
+            }).then(function (ok) {
+              if (!ok) return;
+              delBtn.disabled = true;
+              delBtn.textContent = "Menghapus...";
+              whenFirebaseReady()
+                .then(function (fb) {
+                  return fb.deleteMessage(id);
+                })
+                .then(function () {
+                  return fetchAdminData();
+                })
+                .then(function () {
+                  showToast({
+                    title: "Pesan Terhapus",
+                    message: "Pesan masuk telah dihapus.",
+                    variant: "success",
+                  });
+                })
+                .catch(showAdminError)
+                .finally(function () {
+                  delBtn.disabled = false;
+                  delBtn.textContent = "Hapus";
+                });
+            });
+          });
+
+        // ==================== ADMIN ACCOUNTS MANAGEMENT ====================
+        function renderAdminUsers() {
+          var tbody = document.getElementById("adminUsersBody");
+          if (!tbody) return;
+          tbody.replaceChildren();
+          if (!state.adminUsers.length) {
+            var trEmpty = el("tr");
+            var tdEmpty = el(
+              "td",
+              null,
+              "Belum ada admin tambahan terdaftar. Gunakan formulir di samping untuk membuat akun Email & Password client.",
+            );
+            tdEmpty.colSpan = 3;
+            tdEmpty.style.textAlign = "center";
+            tdEmpty.style.padding = "24px";
+            tdEmpty.style.color = "var(--text-muted)";
+            trEmpty.appendChild(tdEmpty);
+            tbody.appendChild(trEmpty);
+            return;
+          }
+          state.adminUsers.forEach(function (adm) {
+            var tr = el("tr");
+            var tdEmail = el("td");
+            tdEmail.appendChild(
+              el("strong", null, adm.email || "(Tanpa Email)"),
+            );
+            if (adm.isSelf) {
+              var badge = el("div", "meta-inline", "Akun Sedang Aktif");
+              badge.style.color = "var(--accent-gold)";
+              tdEmail.appendChild(badge);
+            }
+            tr.appendChild(tdEmail);
+
+            var tdUid = el("td", "tabular", adm.uid);
+            tdUid.style.fontSize = "0.8rem";
+            tdUid.style.wordBreak = "break-all";
+            tdUid.style.color = "var(--text-secondary)";
+            tr.appendChild(tdUid);
+
+            var tdAct = el("td");
+            if (!adm.isSelf) {
+              var delBtn = el(
+                "button",
+                "btn btn-outline btn-sm del-admin-btn",
+                "Hapus",
+              );
+              delBtn.type = "button";
+              delBtn.setAttribute("data-id", adm.uid);
+              tdAct.appendChild(delBtn);
+            } else {
+              tdAct.appendChild(el("span", "meta-inline", "Aktif"));
+            }
+            tr.appendChild(tdAct);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function loadAdminUsers() {
+          whenFirebaseReady()
+            .then(function (fb) {
+              return fb.fetchAdminUsers();
+            })
+            .then(function (list) {
+              state.adminUsers = Array.isArray(list) ? list : [];
+              renderAdminUsers();
+            })
+            .catch(showAdminError);
+        }
+
+        document
+          .getElementById("refreshAdminsBtn")
+          .addEventListener("click", function () {
+            loadAdminUsers();
+          });
+
+        document
+          .getElementById("createClientAdminForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var emailInput = document.getElementById("clientAdminEmail");
+            var passInput = document.getElementById("clientAdminPassword");
+            var btn = document.getElementById("createClientAdminBtn");
+            var email = emailInput.value.trim();
+            var password = passInput.value;
+            btn.disabled = true;
+            btn.textContent = "Membuat akun client...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.createClientAdminAccount(email, password);
+              })
+              .then(function (created) {
+                emailInput.value = "";
+                passInput.value = "";
+                loadAdminUsers();
+                showToast({
+                  title: "Akun Admin Client Aktif",
+                  message:
+                    created.email +
+                    " siap dipakai untuk login dengan Email & Password.",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError)
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Buat & Aktifkan Akun Client";
+              });
+          });
+
+        document
+          .getElementById("registerAdminUidForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var uidInput = document.getElementById("regAdminUid");
+            var emailInput = document.getElementById("regAdminEmail");
+            var btn = document.getElementById("registerAdminUidBtn");
+            var uid = uidInput.value.trim();
+            var email = emailInput.value.trim();
+            btn.disabled = true;
+            btn.textContent = "Mendaftarkan UID...";
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.registerAdminUid(uid, email);
+              })
+              .then(function (created) {
+                uidInput.value = "";
+                emailInput.value = "";
+                loadAdminUsers();
+                showToast({
+                  title: "UID Admin Terdaftar",
+                  message: created.email + " kini memiliki akses Admin.",
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError)
+              .finally(function () {
+                btn.disabled = false;
+                btn.textContent = "Daftarkan ke Daftar Admin";
+              });
+          });
+
+        document
+          .getElementById("adminUsersBody")
+          .addEventListener("click", function (e) {
+            var delBtn = e.target.closest(".del-admin-btn");
+            if (!delBtn) return;
+            var uid = delBtn.getAttribute("data-id");
+            var target = state.adminUsers.find(function (a) {
+              return a.uid === uid;
+            });
+            confirmAction({
+              title: "Cabut Akses Admin?",
+              message:
+                "Akun " +
+                (target && target.email ? target.email : uid) +
+                " tidak akan bisa masuk ke dashboard admin lagi.",
+              confirmLabel: "Ya, Cabut Akses",
+            }).then(function (ok) {
+              if (!ok) return;
+              delBtn.disabled = true;
+              delBtn.textContent = "Menghapus...";
+              whenFirebaseReady()
+                .then(function (fb) {
+                  return fb.deleteAdminUser(uid);
+                })
+                .then(function () {
+                  loadAdminUsers();
+                  showToast({
+                    title: "Akses Admin Dicabut",
+                    message:
+                      (target && target.email ? target.email : uid) +
+                      " telah dihapus dari daftar Admin.",
+                    variant: "success",
+                  });
+                })
+                .catch(showAdminError)
+                .finally(function () {
+                  delBtn.disabled = false;
+                  delBtn.textContent = "Hapus";
+                });
+            });
+          });
+
+        // ==================== ACHIEVEMENTS & TROPHIES CRUD ====================
+        function syncAchPhotoPreview(src) {
+          var safe = sanitizeSafeImageSrc(src);
+          var wrap = document.getElementById("achPhotoPreviewWrap");
+          var img = document.getElementById("achPhotoPreview");
+          document.getElementById("achPhotoData").value = safe;
+          if (safe) {
+            img.src = safe;
+            wrap.classList.remove("hidden-view");
+          } else {
+            img.removeAttribute("src");
+            wrap.classList.add("hidden-view");
+          }
+        }
+
+        document
+          .getElementById("achPhotoFile")
+          .addEventListener("change", function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 480, 0.85, function (dataUrl) {
+              document.getElementById("achPhotoUrl").value = "";
+              syncAchPhotoPreview(dataUrl);
+            });
+          });
+
+        document
+          .getElementById("achPhotoUrl")
+          .addEventListener("input", function (e) {
+            var val = e.target.value.trim();
+            if (val) {
+              syncAchPhotoPreview(val);
+            }
+          });
+
+        document
+          .getElementById("clearAchPhotoBtn")
+          .addEventListener("click", function () {
+            document.getElementById("achPhotoFile").value = "";
+            document.getElementById("achPhotoUrl").value = "";
+            syncAchPhotoPreview("");
+          });
+
+        function renderAdminAchievements() {
+          var tbody = document.getElementById("adminAchievementsBody");
+          if (!tbody) return;
+          tbody.replaceChildren();
+          if (!state.achievements.length) {
+            var tr = el("tr");
+            var td = el("td", null, "Belum ada data prestasi atau trophy.");
+            td.colSpan = 4;
+            td.style.textAlign = "center";
+            td.style.padding = "24px";
+            td.style.color = "var(--text-muted)";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+          state.achievements.forEach(function (a) {
+            var tr = el("tr");
+            var tdThumb = el("td");
+            var safeImg = sanitizeSafeImageSrc(a.image);
+            if (safeImg) {
+              var img = el("img", "table-thumb");
+              img.src = safeImg;
+              img.alt = a.title;
+              img.setAttribute("referrerpolicy", "no-referrer");
+              img.onerror = function () {
+                var box = el("div", "trophy-icon-box");
+                box.appendChild(createTrophySvg(20));
+                tdThumb.replaceChildren(box);
+              };
+              tdThumb.appendChild(img);
+            } else {
+              var box = el("div", "trophy-icon-box");
+              box.appendChild(createTrophySvg(20));
+              tdThumb.appendChild(box);
+            }
+            tr.appendChild(tdThumb);
+
+            var tdTitle = el("td");
+            tdTitle.appendChild(el("strong", null, a.year + " — " + a.title));
+            if (a.category) {
+              tdTitle.appendChild(el("div", "meta-inline", a.category));
+            }
+            tr.appendChild(tdTitle);
+
+            var tdDesc = el("td", null, a.description);
+            tdDesc.style.maxWidth = "280px";
+            tdDesc.style.fontSize = "0.86rem";
+            tdDesc.style.color = "var(--text-secondary)";
+            tr.appendChild(tdDesc);
+
+            var tdActions = el("td");
+            var wrap = el("div", "admin-actions-cell");
+            var editBtn = el(
+              "button",
+              "btn btn-ghost btn-sm edit-ach-btn",
+              "Edit",
+            );
+            editBtn.type = "button";
+            editBtn.setAttribute("data-id", a.id);
+            var delBtn = el(
+              "button",
+              "btn btn-outline btn-sm del-ach-btn",
+              "Hapus",
+            );
+            delBtn.type = "button";
+            delBtn.setAttribute("data-id", a.id);
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            tdActions.appendChild(wrap);
+            tr.appendChild(tdActions);
+            tbody.appendChild(tr);
+          });
+        }
+
+        function resetAchievementForm() {
+          document.getElementById("adminAchievementForm").reset();
+          document.getElementById("editAchievementId").value = "";
+          document.getElementById("achPhotoFile").value = "";
+          document.getElementById("achPhotoUrl").value = "";
+          syncAchPhotoPreview("");
+          document.getElementById("achievementFormTitle").textContent =
+            "Tambah Prestasi / Trophy";
+          document
+            .getElementById("cancelAchievementEditBtn")
+            .classList.add("hidden-view");
+        }
+
+        document
+          .getElementById("cancelAchievementEditBtn")
+          .addEventListener("click", resetAchievementForm);
+
+        document
+          .getElementById("adminAchievementForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editAchievementId").value;
+            var urlVal = sanitizeSafeImageSrc(
+              document.getElementById("achPhotoUrl").value.trim(),
+            );
+            var dataVal = sanitizeSafeImageSrc(
+              document.getElementById("achPhotoData").value.trim(),
+            );
+            var payload = {
+              year: document.getElementById("achYear").value.trim(),
+              title: document.getElementById("achTitle").value.trim(),
+              category: document.getElementById("achCategory").value.trim(),
+              description: document.getElementById("achDesc").value.trim(),
+              image: dataVal || urlVal || "",
+            };
+
+            whenFirebaseReady()
+              .then(function (fb) {
+                return fb.saveAchievement(editId || null, payload);
+              })
+              .then(function () {
+                resetAchievementForm();
+                return fetchAdminData();
+              })
+              .then(function () {
+                showToast({
+                  title: editId
+                    ? "Perubahan Prestasi Disimpan"
+                    : "Prestasi / Trophy Ditambahkan",
+                  message: payload.year + " — " + payload.title,
+                  variant: "success",
+                });
+              })
+              .catch(showAdminError);
+          });
+
+        document
+          .getElementById("adminAchievementsBody")
+          .addEventListener("click", function (e) {
+            var editBtn = e.target.closest(".edit-ach-btn");
+            var delBtn = e.target.closest(".del-ach-btn");
+            if (editBtn) {
+              var id = editBtn.getAttribute("data-id");
+              var item = state.achievements.find(function (a) {
+                return a.id === id;
+              });
+              if (!item) return;
+              document.getElementById("editAchievementId").value = item.id;
+              document.getElementById("achYear").value = item.year;
+              document.getElementById("achTitle").value = item.title;
+              document.getElementById("achCategory").value =
+                item.category || "";
+              document.getElementById("achDesc").value = item.description;
+              document.getElementById("achPhotoFile").value = "";
+              document.getElementById("achPhotoUrl").value =
+                item.image && item.image.indexOf("data:") !== 0
+                  ? item.image
+                  : "";
+              syncAchPhotoPreview(item.image || "");
+              document.getElementById("achievementFormTitle").textContent =
+                "Edit Prestasi / Trophy";
+              document
+                .getElementById("cancelAchievementEditBtn")
+                .classList.remove("hidden-view");
+            } else if (delBtn) {
+              var delId = delBtn.getAttribute("data-id");
+              var targetItem = state.achievements.find(function (a) {
+                return a.id === delId;
+              });
+              confirmAction({
+                title: "Hapus Prestasi / Trophy?",
+                message:
+                  'Catatan prestasi "' +
+                  (targetItem ? targetItem.title : delId) +
+                  '" akan dihapus permanen.',
+                confirmLabel: "Ya, Hapus",
+              }).then(function (ok) {
+                if (!ok) return;
+                delBtn.disabled = true;
+                delBtn.textContent = "Menghapus...";
+                whenFirebaseReady()
+                  .then(function (fb) {
+                    return fb.deleteAchievement(delId);
+                  })
+                  .then(function () {
+                    return fetchAdminData();
+                  })
+                  .then(function () {
+                    showToast({
+                      title: "Prestasi Terhapus",
+                      message:
+                        (targetItem ? targetItem.title : "Data prestasi") +
+                        " telah dihapus.",
+                      variant: "success",
+                    });
+                  })
+                  .catch(showAdminError)
+                  .finally(function () {
+                    delBtn.disabled = false;
+                    delBtn.textContent = "Hapus";
+                  });
+              });
+            }
+          });
+
+        function renderAdminAll() {
+          var seedBanner = document.getElementById("adminSeedBanner");
+          if (seedBanner) {
+            seedBanner.classList.toggle("hidden-view", Boolean(state.seeded));
+          }
+          renderAdminStats();
+          renderAdminSchedules();
+          renderAdminCoaches();
+          renderAdminGallery();
+          renderAdminSponsors();
+          renderAdminMerch();
+          renderAdminAchievements();
+          renderAdminMessages();
+        }
+
+        // ==================== BOOT ADMIN SESSION ====================
+        renderScheduleTypeUI();
+        whenFirebaseReady()
+          .then(function (fb) {
+            return fb.getAuthStatus();
+          })
+          .then(function (status) {
+            if (status.authenticated && status.isAdmin) {
+              state.adminEmail = status.email || "";
+              showAdminView();
+            } else if (status.authenticated && !status.isAdmin) {
+              showLoginScreen(
+                (status.email || "Akun ini") +
+                  " belum terdaftar sebagai Admin Ghaza Academy.",
+              );
+            } else {
+              showLoginScreen("");
+            }
+          })
+          .catch(function () {
+            showLoginScreen("");
+          });
+      })();
+    </script>
+  </body>
+</html>
