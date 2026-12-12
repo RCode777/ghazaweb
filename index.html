@@ -2270,10 +2270,43 @@
         margin-bottom: 4px;
       }
 
+      .contact-info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
       .contact-info-value {
         font-size: 0.98rem;
         font-weight: 600;
         color: var(--text-primary);
+      }
+
+      .contact-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--text-primary);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: rgba(241, 198, 42, 0.55);
+        text-underline-offset: 4px;
+        transition: color 160ms ease, text-decoration-color 160ms ease;
+      }
+
+      .contact-social-link:hover {
+        color: var(--accent-text);
+        text-decoration-color: var(--accent);
+      }
+
+      .contact-cta-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .social-icon-svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
       }
 
       .form-grid {
@@ -2376,6 +2409,14 @@
 
       .footer-links a:hover {
         color: var(--accent-text);
+      }
+
+      .footer-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        color: var(--text-primary);
       }
 
       /* ==================== FLOATING BOTTOM-LEFT THEME BUTTON ==================== */
@@ -3073,7 +3114,14 @@
               ">
               <p class="section-desc" style="max-width: 44ch">
                 Geser ke samping untuk melihat momen latihan, dan pertandingan.
-                Klik foto untuk memperbesar.
+                Klik foto untuk memperbesar, atau ikuti
+                <a
+                  href="https://www.instagram.com/official_ghazaacademy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-social-link">
+                  @official_ghazaacademy</a
+                >.
               </p>
               <div class="gallery-header-controls">
                 <button
@@ -3321,9 +3369,7 @@
                     Sabtu (08.00 – 11.00 WIB)
                   </div>
                 </div>
-                <div
-                  class="contact-info-item"
-                  style="border-bottom: none; padding-bottom: 0">
+                <div class="contact-info-item">
                   <div class="contact-info-label">
                     WhatsApp Official &amp; Email
                   </div>
@@ -3331,15 +3377,77 @@
                     +62 859-3107-0378 · abiyuumron2019@gmail.com
                   </div>
                 </div>
+                <div class="contact-info-item">
+                  <div class="contact-info-label">Instagram Official</div>
+                  <div class="contact-info-value">
+                    <a
+                      href="https://www.instagram.com/official_ghazaacademy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-social-link">
+                      <svg
+                        class="social-icon-svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect
+                          x="2"
+                          y="2"
+                          width="20"
+                          height="20"
+                          rx="5"
+                          ry="5"></rect>
+                        <path
+                          d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                      <span>@official_ghazaacademy</span>
+                    </a>
+                  </div>
+                </div>
               </div>
-              <a
-                href="https://wa.me/6285931070378?text=Halo%20Admin%20Ghaza%20Academy%2C%20saya%20ingin%20bertanya%20mengenai%20program%20akademi."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-                style="width: 100%">
-                Chat WhatsApp Official
-              </a>
+              <div class="contact-cta-stack">
+                <a
+                  href="https://wa.me/6285931070378?text=Halo%20Admin%20Ghaza%20Academy%2C%20saya%20ingin%20bertanya%20mengenai%20program%20akademi."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  style="width: 100%">
+                  Chat WhatsApp Official
+                </a>
+                <a
+                  href="https://www.instagram.com/official_ghazaacademy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                  style="width: 100%">
+                  <svg
+                    class="social-icon-svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      ry="5"></rect>
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>Ikuti Instagram @official_ghazaacademy</span>
+                </a>
+              </div>
             </div>
 
             <form id="contactForm" class="surface-card" novalidate>
@@ -3444,6 +3552,34 @@
               <a href="#store">Store</a>
               <a href="#sponsorship">Sponsorship</a>
               <a href="#kontak">Kontak</a>
+              <a
+                href="https://www.instagram.com/official_ghazaacademy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-link"
+                aria-label="Instagram Resmi Ghaza Academy">
+                <svg
+                  class="social-icon-svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="5"
+                    ry="5"></rect>
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>@official_ghazaacademy</span>
+              </a>
             </div>
 
             <div style="font-size: 0.84rem; color: var(--text-muted)">
